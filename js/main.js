@@ -59,6 +59,21 @@ if (navToggle && siteNav) {
   });
 }
 
+const previousRoleDetails = document.querySelector('#ckl-details');
+if (previousRoleDetails) {
+  document.querySelectorAll('a[href="#ckl-details"]').forEach((link) => {
+    link.addEventListener('click', () => { previousRoleDetails.open = true; });
+  });
+}
+
+const caseStudyToc = document.querySelector('.case-study-toc');
+if (caseStudyToc) {
+  const wideCaseStudy = window.matchMedia('(min-width: 801px)');
+  const syncCaseStudyToc = () => { caseStudyToc.open = wideCaseStudy.matches; };
+  syncCaseStudyToc();
+  wideCaseStudy.addEventListener('change', syncCaseStudyToc);
+}
+
 if ('IntersectionObserver' in window && navLinks.length) {
   const observed = navLinks
     .map((link) => [document.querySelector(link.hash), link])

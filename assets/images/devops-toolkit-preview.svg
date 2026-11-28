@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">DevOps Toolkit — Engineering Case Study</title>
+  <desc id="description">A read-only Python operations toolkit with an implemented GitLab integration. Security hardening is in progress; Jenkins, Harbor, and OpenShift integrations are planned.</desc>
+  <rect width="1200" height="630" fill="#101316"/>
+  <path d="M72 0v630" stroke="#333c40" stroke-width="2"/>
+  <path d="M104 78h48v4h-48zm0 13h28v4h-28z" fill="#72d6d4"/>
+  <text x="104" y="158" fill="#aab4b5" font-family="Segoe UI,Arial,sans-serif" font-size="17" letter-spacing="3">ENGINEERING CASE STUDY  /  INTERNAL DEVELOPER TOOLING</text>
+  <text x="100" y="286" fill="#f1f4f3" font-family="Segoe UI,Arial,sans-serif" font-size="78" font-weight="500" letter-spacing="-3">DevOps</text>
+  <text x="100" y="378" fill="#72d6d4" font-family="Segoe UI,Arial,sans-serif" font-size="78" font-weight="500" letter-spacing="-3">Toolkit</text>
+  <text x="104" y="430" fill="#aab4b5" font-family="Segoe UI,Arial,sans-serif" font-size="23">Read-only operations tooling for DEV investigation.</text>
+  <rect x="104" y="486" width="250" height="42" rx="3" fill="#171c20" stroke="#333c40"/>
+  <text x="122" y="513" fill="#72d6d4" font-family="Cascadia Code,Consolas,monospace" font-size="14" letter-spacing="1.5">PYTHON  /  GITLAB</text>
+  <text x="104" y="576" fill="#aab4b5" font-family="Cascadia Code,Consolas,monospace" font-size="14" letter-spacing="1.5">GITLAB IMPLEMENTED  ·  HARDENING IN PROGRESS</text>
+  <text x="1090" y="576" text-anchor="end" fill="#72d6d4" font-family="Cascadia Code,Consolas,monospace" font-size="13" letter-spacing="1">DENNA MANDELA</text>
+</svg>

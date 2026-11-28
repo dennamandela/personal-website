@@ -8,7 +8,12 @@
 .case-study-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; color: var(--paper-muted); font: var(--text-meta)/1.5 var(--mono); letter-spacing: .06em; }
 .case-study-meta span { display: inline-flex; min-height: 34px; align-items: center; gap: 8px; border: 1px solid var(--rule); border-radius: 2px; padding: 6px 10px; background: var(--carbon); }
 .case-study-meta span::before { width: 6px; height: 6px; flex: 0 0 auto; border-radius: 50%; background: var(--terminal); content: ""; }
-.case-study-nav { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 12px 0 16px; border-bottom: 1px solid var(--rule); }
+.case-study-toc { border-bottom: 1px solid var(--rule); }
+.case-study-toc summary { display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: space-between; gap: 16px; color: var(--paper); font-size: var(--text-small); cursor: pointer; list-style: none; }
+.case-study-toc summary span { color: var(--paper-muted); font: var(--text-meta)/1.5 var(--mono); letter-spacing: .06em; }
+.case-study-toc summary::after { width: 8px; height: 8px; margin-right: 4px; border-right: 1px solid var(--terminal); border-bottom: 1px solid var(--terminal); transform: rotate(45deg) translateY(-2px); content: ""; transition: transform .18s ease; }
+.case-study-toc[open] summary::after { transform: rotate(225deg) translate(-2px, -1px); }
+.case-study-nav { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 0 0 16px; }
 .case-study-nav a, .case-study-back { color: var(--paper-muted); font-size: var(--text-small); }
 .case-study-nav a { display: inline-flex; min-height: 44px; align-items: center; }
 .case-study-nav a:hover, .case-study-back:hover { color: var(--terminal); }
@@ -42,11 +47,10 @@
 .diagram-link path { fill: none; stroke: currentColor; stroke-width: 1.4; }
 .architecture-stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .architecture-stack .diagram-node { margin: 0; }
-.workflow-map { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 24px; counter-reset: flow; }
-.workflow-step { position: relative; min-width: 0; min-height: 88px; border: 1px solid var(--rule); border-top: 2px solid var(--terminal); border-radius: var(--radius-soft); padding: 14px; background: var(--carbon); color: var(--paper); font-size: var(--text-small); line-height: 1.6; counter-increment: flow; }
-.workflow-step::before { display: block; margin-bottom: 7px; color: var(--terminal); font: var(--text-meta)/1 var(--mono); content: "0" counter(flow); }
-.workflow-step:not(:nth-child(4n)):not(:last-child)::after { position: absolute; top: 22px; right: -16px; width: 10px; border-top: 1px solid var(--terminal); content: ""; }
-.workflow-step:nth-child(4n)::after { position: absolute; top: auto; right: auto; bottom: -16px; left: 50%; width: 1px; height: 15px; border-top: 0; border-left: 1px solid var(--terminal); content: ""; }
+.workflow-map { display: grid; gap: 24px; margin: 0; padding: 0; list-style: none; counter-reset: flow; }
+.workflow-step { position: relative; display: grid; min-width: 0; min-height: 66px; grid-template-columns: 34px minmax(0, 1fr); align-items: center; gap: 12px; border: 1px solid var(--rule); border-left: 2px solid var(--terminal); border-radius: var(--radius-soft); padding: 12px 16px; background: var(--carbon); color: var(--paper); font-size: var(--text-small); line-height: 1.6; counter-increment: flow; }
+.workflow-step::before { color: var(--terminal); font: var(--text-meta)/1.5 var(--mono); content: "0" counter(flow); }
+.workflow-step:not(:last-child)::after { position: absolute; bottom: -24px; left: 24px; display: grid; width: 16px; height: 24px; place-items: center; background: var(--carbon-raised); color: var(--terminal); font: 16px/1 var(--mono); content: "↓"; }
 .workflow-branch { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 18px 0 0; border-top: 1px dashed var(--rule); padding-top: 12px; color: var(--paper-muted); font-size: var(--text-small); line-height: 1.6; }
 .workflow-branch strong { color: var(--terminal); font: var(--text-meta)/1.6 var(--mono); letter-spacing: .08em; }
 .decision-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 48px); margin: 0; padding: 0; list-style: none; counter-reset: decision; }
@@ -66,19 +70,12 @@
   .case-study-section > h2 { max-width: 18ch; }
   .architecture-map { grid-template-columns: minmax(0, 1fr); }
   .diagram-link { min-height: 24px; transform: rotate(90deg); }
-  .workflow-map { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 18px; }
   .decision-list { grid-template-columns: minmax(0, 1fr); }
-  .workflow-step:not(:nth-child(4n))::after { display: none; }
-  .workflow-step:not(:nth-child(2n)):not(:last-child)::after { position: absolute; top: 22px; right: -14px; display: block; width: 10px; border-top: 1px solid var(--terminal); content: ""; }
-  .workflow-step:nth-child(2n)::after { position: absolute; top: auto; right: auto; bottom: -12px; left: 50%; display: block; width: 1px; height: 11px; border-top: 0; border-left: 1px solid var(--terminal); content: ""; }
-  .workflow-step:last-child::after { display: none; }
 }
 @media (max-width: 420px) {
   .case-study-grid, .architecture-stack { grid-template-columns: minmax(0, 1fr); }
-  .workflow-map { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .workflow-step { min-height: auto; padding-left: 20px; }
-  .workflow-step::before { position: absolute; top: 15px; left: 6px; }
-  .workflow-step:not(:last-child)::after { top: auto; right: auto; bottom: -5px; left: 9px; display: block; width: 1px; height: 9px; border-top: 0; border-left: 1px solid var(--terminal); }
-  .workflow-step:last-child::after { display: none; }
+  .workflow-map { gap: 20px; }
+  .workflow-step { min-height: 62px; padding-inline: 12px; }
+  .workflow-step:not(:last-child)::after { bottom: -20px; height: 20px; }
   .status-explainer div { grid-template-columns: minmax(0, 1fr); gap: 3px; }
 }

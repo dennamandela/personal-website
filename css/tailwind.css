@@ -72,7 +72,7 @@ button:disabled, .button[aria-disabled="true"] { cursor: not-allowed; opacity: .
 .skip-link:focus { transform: translateY(0); }
 .site-header { position: sticky; z-index: 50; top: 0; display: flex; min-height: 78px; align-items: center; gap: clamp(18px, 3vw, 46px); padding: 0 var(--page-gutter); border-bottom: 1px solid var(--rule); background: var(--carbon); }
 .brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 12px; }
-.brand-mark { display: block; flex: 0 0 40px; width: 40px; height: 40px; }
+.brand-mark { display: block; flex: 0 0 40px; width: 40px; height: 40px; color: var(--terminal); }
 .brand-logo { display: block; width: 100%; height: 100%; }
 .brand-caption { font: 600 var(--text-meta)/1.5 var(--mono); letter-spacing: .12em; }
 .brand-caption span { color: var(--paper-muted); font-weight: 400; }
@@ -208,8 +208,7 @@ summary:hover { color: var(--terminal); }
 .case-study-link:hover { color: var(--terminal); }
 .previous-work-heading { margin: 46px 0 0; color: var(--paper-muted); font: var(--text-meta)/1.5 var(--mono); letter-spacing: .12em; }
 .work-threads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 58px); margin-top: 16px; }
-.work-thread { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 12px; border-top: 1px solid var(--rule); padding: 20px 0 0; transition: border-color .18s ease; }
-.work-thread:hover { border-top-color: var(--terminal); }
+.work-thread { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 12px; border-top: 1px solid var(--rule); padding: 20px 0 0; }
 .work-thread--wide { grid-column: auto; grid-template-columns: minmax(0, 1fr); align-items: start; }
 .thread-number, .thread-tools { padding-top: 3px; color: var(--paper-muted); font: var(--text-meta)/1.5 var(--mono); letter-spacing: .08em; }
 .work-thread .eyebrow { font-size: var(--text-meta); }
@@ -231,8 +230,7 @@ summary:hover { color: var(--terminal); }
 .lab-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-bottom: 26px; }
 .lab-heading h3 { margin: 0; font-size: 19px; font-weight: 500; }
 .lab-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3.5vw, 48px); }
-.lab-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; gap: 14px; border-top: 1px solid var(--rule); padding: 18px 0 0; transition: border-color .18s ease; }
-.lab-row:hover { border-top-color: var(--terminal); }
+.lab-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; gap: 14px; border-top: 1px solid var(--rule); padding: 18px 0 0; }
 .lab-count { grid-column: 1 / -1; padding-top: 0; color: var(--paper-muted); font: var(--text-meta)/1.5 var(--mono); letter-spacing: .08em; }
 .lab-description { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; gap: 7px; }
 .lab-description { grid-column: 1 / -1; }
@@ -252,6 +250,10 @@ summary:hover { color: var(--terminal); }
 .principle-list li > span { padding-top: 5px; color: var(--terminal); font: var(--text-meta)/1.5 var(--mono); }
 .principle-list h3 { margin: 0; font-size: 16px; font-weight: 500; letter-spacing: -.015em; }
 .principle-list p { margin: 6px 0 0; color: var(--paper-muted); font-size: var(--text-small); line-height: 1.75; }
+.principle-evidence-link { display: inline-flex; min-height: 44px; align-items: center; gap: 5px; border-bottom: 1px solid var(--rule); color: var(--paper); transition: color .18s ease, border-color .18s ease; }
+.principle-evidence-link:hover { border-color: var(--terminal); color: var(--terminal); }
+.work-detail-link { display: inline-flex; min-height: 44px; align-items: center; gap: 7px; margin-top: 8px; border-bottom: 1px solid var(--rule); color: var(--paper); font-size: var(--text-small); transition: color .18s ease, border-color .18s ease; }
+.work-detail-link:hover { border-color: var(--terminal); color: var(--terminal); }
 
 .contact { border-top: 1px solid var(--rule); padding-top: clamp(68px, 8vw, 116px); padding-bottom: 26px; }
 .contact-main { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr); align-items: end; column-gap: clamp(35px, 7vw, 100px); border: 1px solid var(--rule); border-top: 2px solid var(--terminal); border-radius: var(--radius-panel); padding: clamp(24px, 5vw, 56px); background: var(--carbon-raised); }

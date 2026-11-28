@@ -3,6 +3,8 @@
 **Repository:** `C:\laragon\www\personal-website`  
 **Scope:** Build-output isolation and Vercel deployment readiness. No dependency was added, no deployment was run, and existing audit/planning files were preserved.
 
+> **Current inventory note (2026-11-28):** The implementation details and five-file validation below are a historical snapshot. The current production copy script allowlists seven website files: the homepage, case study HTML and stylesheet, JavaScript, favicon, and two social preview SVGs. A successful current build adds the generated shared CSS, for eight files total. The former standalone DM SVG is no longer referenced by either page; the header mark is inline and theme-aware. Re-run the build before relying on the historical output-size or local-serving figures below.
+
 ## Implementation
 
 - Changed the production build to use npm lifecycle hooks:

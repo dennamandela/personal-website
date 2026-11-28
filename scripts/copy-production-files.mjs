@@ -10,8 +10,8 @@ const publicFiles = [
   ['css/case-study.css', 'css/case-study.css'],
   ['js/main.js', 'js/main.js'],
   ['assets/images/favicon.svg', 'assets/images/favicon.svg'],
-  ['assets/images/denna-mark.svg', 'assets/images/denna-mark.svg'],
   ['assets/images/social-preview.svg', 'assets/images/social-preview.svg'],
+  ['assets/images/devops-toolkit-preview.svg', 'assets/images/devops-toolkit-preview.svg'],
 ];
 
 await access(path.join(outputRoot, 'css', 'app.css'));

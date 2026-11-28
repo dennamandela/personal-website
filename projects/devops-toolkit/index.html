@@ -11,6 +11,13 @@
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://dennamandela.vercel.app/projects/devops-toolkit" />
     <meta property="og:site_name" content="Denna Mandela" />
+    <meta property="og:image" content="https://dennamandela.vercel.app/assets/images/devops-toolkit-preview.svg" />
+    <meta property="og:image:alt" content="DevOps Toolkit engineering case study: a read-only Python toolkit with an implemented GitLab integration." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DevOps Toolkit — Engineering Case Study" />
+    <meta name="twitter:description" content="A read-only operations toolkit for investigating DEV environment issues, starting with GitLab." />
+    <meta name="twitter:image" content="https://dennamandela.vercel.app/assets/images/devops-toolkit-preview.svg" />
+    <meta name="twitter:image:alt" content="DevOps Toolkit engineering case study: a read-only Python toolkit with an implemented GitLab integration." />
     <title>DevOps Toolkit — Engineering Case Study | Denna Mandela</title>
     <script>
       (() => {
@@ -29,15 +36,15 @@
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <a class="brand" href="/" aria-label="Denna Mandela, portfolio home">
-        <span class="brand-mark" aria-hidden="true"><img class="brand-logo" src="../../assets/images/denna-mark.svg" alt="" width="40" height="40" /></span>
-        <span class="brand-caption">DEVOPS ENGINEER<span> / JAKARTA, ID</span></span>
+        <span class="brand-mark" aria-hidden="true"><svg class="brand-logo" viewBox="0 0 64 64" focusable="false"><rect x="2" y="2" width="60" height="60" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M27 17H20V47H27C35 47 39 41 39 32S35 17 27 17Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M39 47V17L46 29L53 17V47" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg></span>
+        <span class="brand-caption">DENNA MANDELA<span> / DEVOPS ENGINEER</span></span>
       </a>
       <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">
         <span class="nav-toggle-label">Menu</span><span class="nav-toggle-icon" aria-hidden="true"><i></i><i></i></span>
       </button>
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <a href="/#experience">Experience</a>
-        <a href="/#work" aria-current="page">Selected work</a>
+        <a href="/#work">Selected work</a>
         <a href="/#labs">Labs &amp; direction</a>
         <a href="/#contact">Contact</a>
       </nav>
@@ -57,9 +64,12 @@
         </div>
       </header>
 
-      <nav class="case-study-nav" aria-label="Case study sections">
-        <a href="#overview">Overview</a><a href="#problem">Problem</a><a href="#objectives">Scope</a><a href="#architecture">Architecture</a><a href="#workflow">Workflow</a><a href="#implementation">Implementation</a><a href="#decisions">Decisions</a><a href="#security">Security</a><a href="#verification">Verification</a><a href="#limitations">Limits</a><a href="#roadmap">Roadmap</a><a href="#conclusion">Conclusion</a>
-      </nav>
+      <details class="case-study-toc">
+        <summary>On this page <span>12 sections</span></summary>
+        <nav class="case-study-nav" aria-label="Case study sections">
+          <a href="#overview">Overview</a><a href="#problem">Problem</a><a href="#objectives">Scope</a><a href="#architecture">Architecture</a><a href="#workflow">Workflow</a><a href="#implementation">Implementation</a><a href="#decisions">Decisions</a><a href="#security">Security</a><a href="#verification">Verification</a><a href="#limitations">Limits</a><a href="#roadmap">Roadmap</a><a href="#conclusion">Conclusion</a>
+        </nav>
+      </details>
 
       <section class="case-study-section" id="overview" aria-labelledby="overview-title">
         <h2 id="overview-title">01 / Overview</h2>
@@ -97,7 +107,7 @@
         <div class="case-study-content">
           <p>The shared core owns configuration, HTTP transport, exception handling, and redaction. Platform clients sit in an integration layer; the GitLab client is the implemented integration. Other platform clients remain planned.</p>
           <figure class="technical-figure" aria-labelledby="architecture-caption">
-            <div class="architecture-map" role="img" aria-label="Architecture: engineer uses the toolkit entry point, which connects shared core components to the implemented GitLab client and GitLab API. Jenkins, Harbor, and OpenShift clients are planned. The test suite exercises core and GitLab components.">
+            <div class="architecture-map" role="group" aria-label="System architecture diagram">
               <div class="diagram-group"><h3>OPERATOR</h3><div class="diagram-node diagram-node--accent">DevOps engineer<small>Read-only investigation</small></div></div>
               <div class="diagram-link" aria-hidden="true"><svg viewBox="0 0 34 24"><path d="M1 12h29m-7-7 7 7-7 7"/></svg></div>
               <div class="diagram-group"><h3>DEVOPS TOOLKIT</h3><div class="diagram-node">Toolkit entry point</div><div class="architecture-stack">
@@ -116,11 +126,17 @@
         <div class="case-study-content">
           <p>The documented investigation path loads runtime settings, validates GitLab configuration, checks API connectivity, and retrieves the project, pipeline history, jobs, and selected job trace. The trace is passed through the redaction layer before results are returned.</p>
           <figure class="technical-figure" aria-labelledby="workflow-caption">
-            <div class="workflow-map" role="img" aria-label="Workflow: load configuration, validate settings, test API connection, retrieve project, inspect pipeline history, retrieve jobs, fetch job trace, redact sensitive patterns, return sanitized results. Validation or API/network errors are handled and end the investigation.">
-              <div class="workflow-step">Load runtime configuration</div><div class="workflow-step">Validate GitLab settings</div><div class="workflow-step">Test API connectivity</div><div class="workflow-step">Retrieve project information</div>
-              <div class="workflow-step">Inspect pipeline history</div><div class="workflow-step">Retrieve pipeline jobs</div><div class="workflow-step">Fetch selected job trace</div><div class="workflow-step">Apply sensitive-data redaction</div>
-              <div class="workflow-step">Return sanitized results</div>
-            </div>
+            <ol class="workflow-map" aria-label="Operational workflow">
+              <li class="workflow-step">Load runtime configuration</li>
+              <li class="workflow-step">Validate GitLab settings</li>
+              <li class="workflow-step">Test API connectivity</li>
+              <li class="workflow-step">Retrieve project information</li>
+              <li class="workflow-step">Inspect pipeline history</li>
+              <li class="workflow-step">Retrieve pipeline jobs</li>
+              <li class="workflow-step">Fetch selected job trace</li>
+              <li class="workflow-step">Apply sensitive-data redaction</li>
+              <li class="workflow-step">Return sanitized results</li>
+            </ol>
             <p class="workflow-branch"><strong>ERROR PATH</strong> Validation or API/network errors are handled and end the investigation.</p>
             <figcaption id="workflow-caption">Pagination may span multiple pages when retrieving project or pipeline data. Errors at validation or request stages are handled and terminate the investigation path.</figcaption>
           </figure>
