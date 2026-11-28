@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#101316" />
+    <meta name="description" content="An engineering case study of a read-only Python operations toolkit, its GitLab integration, architecture, security, and verification approach." />
+    <link rel="canonical" href="https://dennamandela.vercel.app/projects/devops-toolkit" />
+    <meta property="og:title" content="DevOps Toolkit — Engineering Case Study" />
+    <meta property="og:description" content="A read-only operations toolkit for investigating DEV environment issues, starting with GitLab." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://dennamandela.vercel.app/projects/devops-toolkit" />
+    <meta property="og:site_name" content="Denna Mandela" />
+    <title>DevOps Toolkit — Engineering Case Study | Denna Mandela</title>
+    <script>
+      (() => {
+        let theme;
+        try { theme = localStorage.getItem("portfolio-theme"); } catch {}
+        if (theme !== "light" && theme !== "dark") theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg" />
+    <link rel="stylesheet" href="../../css/app.css" />
+    <link rel="stylesheet" href="../../css/case-study.css" />
+    <script src="../../js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Denna Mandela, portfolio home">
+        <span class="brand-mark" aria-hidden="true">DM</span>
+        <span class="brand-caption">DEVOPS ENGINEER<span> / JAKARTA, ID</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-label">Menu</span><span class="nav-toggle-icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="/#experience">Experience</a>
+        <a href="/#work" aria-current="page">Selected work</a>
+        <a href="/#labs">Labs &amp; direction</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+        <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/></svg>
+      </button>
+    </header>
+
+    <main id="main-content" class="case-study section-wrap">
+      <header class="case-study-hero">
+        <p class="eyebrow"><span class="eyebrow-mark"></span> ENGINEERING CASE STUDY <span class="eyebrow-separator">/</span> INTERNAL DEVELOPER TOOLING</p>
+        <h1>DevOps <em>Toolkit</em></h1>
+        <p class="case-study-lede">Building a read-only operations toolkit for DEV environment troubleshooting, beginning with a modular GitLab integration.</p>
+        <div class="case-study-meta" aria-label="Project details">
+          <span>PYTHON</span><span>DEV SCOPE</span><span>GITLAB IMPLEMENTED</span><span>HARDENING IN PROGRESS</span>
+        </div>
+      </header>
+
+      <nav class="case-study-nav" aria-label="Case study sections">
+        <a href="#overview">Overview</a><a href="#problem">Problem</a><a href="#objectives">Scope</a><a href="#architecture">Architecture</a><a href="#workflow">Workflow</a><a href="#implementation">Implementation</a><a href="#decisions">Decisions</a><a href="#security">Security</a><a href="#verification">Verification</a><a href="#limitations">Limits</a><a href="#roadmap">Roadmap</a><a href="#conclusion">Conclusion</a>
+      </nav>
+
+      <section class="case-study-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title">01 / Overview</h2>
+        <div class="case-study-content">
+          <p>DevOps Toolkit is a workplace engineering initiative: a Python-based, read-oriented utility intended to make operational investigation more consistent. Its initial platform integration is GitLab. The project is an engineering prototype, not a deployed production service.</p>
+          <p><strong>Current status:</strong> the documentation describes GitLab connectivity, project and pipeline inspection, job retrieval, pagination, HTTP error handling, and initial trace redaction as implemented. Further security and reliability hardening is in progress. Jenkins, Harbor, and OpenShift integrations are planned.</p>
+        </div>
+      </section>
+
+      <section class="case-study-section" id="problem" aria-labelledby="problem-title">
+        <h2 id="problem-title">02 / Problem</h2>
+        <div class="case-study-content">
+          <p>Investigating a DEV issue can involve identifying a project, checking pipeline history, locating a failed job, and reviewing its execution trace. When that information sits behind separate interfaces, engineers must navigate between them and correlate results manually.</p>
+          <p>The engineering challenge was to provide a reusable way to gather this information while respecting existing access limits and avoiding operations that change the environment.</p>
+        </div>
+      </section>
+
+      <section class="case-study-section" id="objectives" aria-labelledby="objectives-title">
+        <h2 id="objectives-title">03 / Objectives &amp; scope</h2>
+        <div class="case-study-content">
+          <dl class="case-study-grid">
+            <div><dt>CENTRALIZATION</dt><dd>Consistent access to operational data retrieval.</dd></div>
+            <div><dt>SECURITY</dt><dd>Keep credentials out of application source.</dd></div>
+            <div><dt>RELIABILITY</dt><dd>Use configurable timeouts, retries, and error handling.</dd></div>
+            <div><dt>MAINTAINABILITY</dt><dd>Separate shared core functionality from platform integrations.</dd></div>
+            <div><dt>TESTABILITY</dt><dd>Exercise units with mocked dependencies without live infrastructure.</dd></div>
+            <div><dt>BOUNDARY</dt><dd>Read-only investigation; no deployment or resource-changing operations.</dd></div>
+          </dl>
+          <p class="case-study-note">Deployment, restarts, deletion, configuration changes, and cleanup are outside the initial scope.</p>
+        </div>
+      </section>
+
+      <section class="case-study-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title">04 / System architecture</h2>
+        <div class="case-study-content">
+          <p>The shared core owns configuration, HTTP transport, exception handling, and redaction. Platform clients sit in an integration layer; the GitLab client is the implemented integration. Other platform clients remain planned.</p>
+          <figure class="technical-figure" aria-labelledby="architecture-caption">
+            <div class="architecture-map" role="img" aria-label="Architecture: engineer uses the toolkit entry point, which connects shared core components to the implemented GitLab client and GitLab API. Jenkins, Harbor, and OpenShift clients are planned. The test suite exercises core and GitLab components.">
+              <div class="diagram-group"><h3>OPERATOR</h3><div class="diagram-node diagram-node--accent">DevOps engineer<small>Read-only investigation</small></div></div>
+              <div class="diagram-link" aria-hidden="true"><svg viewBox="0 0 34 24"><path d="M1 12h29m-7-7 7 7-7 7"/></svg></div>
+              <div class="diagram-group"><h3>DEVOPS TOOLKIT</h3><div class="diagram-node">Toolkit entry point</div><div class="architecture-stack">
+                <div class="diagram-node">Configuration</div><div class="diagram-node">HTTP client</div><div class="diagram-node">Exceptions</div><div class="diagram-node">Log redactor</div>
+              </div><div class="diagram-node diagram-node--accent">GitLab client <small>Implemented</small></div><div class="diagram-node diagram-node--planned">Jenkins · Harbor · OpenShift <small>Planned integrations</small></div></div>
+              <div class="diagram-link" aria-hidden="true"><svg viewBox="0 0 34 24"><path d="M1 12h29m-7-7 7 7-7 7"/></svg></div>
+              <div class="diagram-group"><h3>EXTERNAL / VERIFICATION</h3><div class="diagram-node diagram-node--accent">GitLab REST API</div><div class="diagram-node">Automated tests<small>Core and GitLab units</small></div></div>
+            </div>
+            <figcaption id="architecture-caption">Solid emphasis indicates the documented implemented GitLab path. Dashed styling marks future integrations. The diagram omits deployment details and internal environment identifiers.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="case-study-section" id="workflow" aria-labelledby="workflow-title">
+        <h2 id="workflow-title">05 / Operational workflow</h2>
+        <div class="case-study-content">
+          <p>The documented investigation path loads runtime settings, validates GitLab configuration, checks API connectivity, and retrieves the project, pipeline history, jobs, and selected job trace. The trace is passed through the redaction layer before results are returned.</p>
+          <figure class="technical-figure" aria-labelledby="workflow-caption">
+            <div class="workflow-map" role="img" aria-label="Workflow: load configuration, validate settings, test API connection, retrieve project, inspect pipeline history, retrieve jobs, fetch job trace, redact sensitive patterns, return sanitized results. Validation or API/network errors are handled and end the investigation.">
+              <div class="workflow-step">Load runtime configuration</div><div class="workflow-step">Validate GitLab settings</div><div class="workflow-step">Test API connectivity</div><div class="workflow-step">Retrieve project information</div>
+              <div class="workflow-step">Inspect pipeline history</div><div class="workflow-step">Retrieve pipeline jobs</div><div class="workflow-step">Fetch selected job trace</div><div class="workflow-step">Apply sensitive-data redaction</div>
+              <div class="workflow-step">Return sanitized results</div><div class="workflow-step workflow-step--error">Handle validation, API, or network error</div>
+            </div>
+            <figcaption id="workflow-caption">Pagination may span multiple pages when retrieving project or pipeline data. Errors at validation or request stages are handled and terminate the investigation path.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="case-study-section" id="implementation" aria-labelledby="implementation-title">
+        <h2 id="implementation-title">06 / Implementation</h2>
+        <div class="case-study-content">
+          <h3>Configuration and transport</h3>
+          <p>A dedicated settings component reads GitLab URL and token alongside timeout, retry, and TLS verification settings. Environment variables take precedence over `.env` values. The settings validate URL format, timeout, retry count, and TLS configuration.</p>
+          <p>A shared Requests-based HTTP client uses a Session, HTTPAdapter, and urllib3 Retry. It configures timeouts, retryable status codes, TLS verification, common HTTP error mapping, and pagination via the `X-Next-Page` response header with a configurable page limit. Retries are limited to GET, HEAD, and OPTIONS.</p>
+          <h3>GitLab client and source layout</h3>
+          <p>The GitLab client exposes connection verification, project listing and lookup, pipeline history, pipeline jobs, and job trace retrieval. Project paths are URL-encoded. Shared HTTP behavior is injected so client units can use mocks.</p>
+          <p>The documented repository layout separates `core` configuration, HTTP, exceptions, and security from `integrations`; tests are maintained separately from the live integration check. A full command-line experience remains future work.</p>
+        </div>
+      </section>
+
+      <section class="case-study-section" id="decisions" aria-labelledby="decisions-title">
+        <h2 id="decisions-title">07 / Decisions &amp; trade-offs</h2>
+        <div class="case-study-content">
+          <ol class="decision-list">
+            <li><strong>Read-only by default</strong><span>Limits operational risk and aligns with the stated access boundary; the toolkit cannot perform the wider deployment or resource-management actions.</span></li>
+            <li><strong>Shared HTTP client</strong><span>Centralizes timeout, retry, pagination, and error behavior for reuse; integrations inherit its policy and constraints.</span></li>
+            <li><strong>Environment-based credentials</strong><span>Separates credentials from source code and allows runtime configuration; broader shared use still needs an approved credential lifecycle.</span></li>
+            <li><strong>Bounded pagination</strong><span>Follows the GitLab next-page header to avoid silently stopping at a single page, while a page limit prevents uncontrolled retrieval.</span></li>
+            <li><strong>Mocked client tests</strong><span>Checks endpoint construction and parameter handling without live credentials or API availability; live integration verification is kept separate.</span></li>
+            <li><strong>Separate redaction utility</strong><span>Creates a reusable core safeguard, but pattern matching can miss secret formats and is not a replacement for access controls or credential hygiene.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="case-study-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title">08 / Security</h2>
+        <div class="case-study-content">
+          <p>The documented approach is least privilege, source-external credentials, and read-oriented API access. The current integration does not introduce write operations. Initial redaction patterns cover password-like and token-like values, API keys and secrets, authorization headers, Bearer and Basic credentials, and PEM private-key blocks.</p>
+          <p>Redaction is a defense in depth measure. Regex-based detection cannot guarantee that every secret format will be caught; it does not replace platform-side masking, access controls, secure credential management, or careful treatment of logs.</p>
+          <h3>Hardening still required</h3>
+          <ul class="case-study-list"><li>Broaden redaction tests across log formats.</li><li>Review dependency versions and vulnerability exposure.</li><li>Add structured logging with safeguards for sensitive data.</li><li>Establish an approved service account or shared credential lifecycle before wider use.</li></ul>
+        </div>
+      </section>
+
+      <section class="case-study-section" id="verification" aria-labelledby="verification-title">
+        <h2 id="verification-title">09 / Testing &amp; evidence</h2>
+        <div class="case-study-content">
+          <span class="evidence-label">DOCUMENTED TEST STRATEGY</span>
+          <p>The documentation describes mocked unit testing for HTTP behavior, GitLab client behavior, and log redaction. Coverage areas include status mapping, timeout and connection errors, retry configuration, pagination boundaries, project path encoding, retrieval methods, context management, and redaction patterns.</p>
+          <dl class="status-explainer"><div><dt>DOCUMENTED</dt><dd>The source document records a successful unit-test run and a separate live GitLab integration check.</dd></div><div><dt>REPOSITORY CHECK</dt><dd>This portfolio checkout does not contain the toolkit Python source, its test files, or a runnable test configuration. I could not independently rerun or verify the documented test count, so no numerical result is published here.</dd></div><div><dt>LIVE EVIDENCE</dt><dd>The documentation records successful connectivity and read operations at the time of its run. Raw project identifiers, counts, trace sizes, environment details, and trace content are intentionally excluded.</dd></div></dl>
+          <p class="case-study-note">The documented live check depends on external GitLab availability and valid credentials; it is distinct from the automated unit-test suite.</p>
+        </div>
+      </section>
+
+      <section class="case-study-section" id="limitations" aria-labelledby="limitations-title">
+        <h2 id="limitations-title">10 / Limitations</h2>
+        <div class="case-study-content"><ul class="case-study-list">
+          <li>GitLab is the only implemented platform integration.</li><li>The current interface is client-based; a complete CLI experience is future work.</li><li>Pattern-based redaction cannot guarantee detection of every secret format.</li><li>Centralized monitoring and telemetry have not been implemented.</li><li>Formal multi-user deployment and shared credential lifecycle are not established.</li><li>Live integration checks depend on external service availability and valid credentials.</li><li>The project remains an initial prototype, not a production service.</li>
+        </ul></div>
+      </section>
+
+      <section class="case-study-section" id="roadmap" aria-labelledby="roadmap-title">
+        <h2 id="roadmap-title">11 / Roadmap</h2>
+        <div class="case-study-content">
+          <dl class="case-study-grid">
+            <div><dt>IN PROGRESS · HARDENING</dt><dd>Expand redaction and test cases, review configuration validation and dependencies, add structured logging, and improve documentation.</dd></div>
+            <div><dt>PLANNED · JENKINS</dt><dd>Read-only job details, build history and status, console output, and API authentication.</dd></div>
+            <div><dt>PLANNED · HARBOR</dt><dd>Project and repository listings, artifact metadata, and image tag inspection.</dd></div>
+            <div><dt>PLANNED · OPENSHIFT</dt><dd>Authorized read-only inspection of namespaces, pods, deployments, services, and routes.</dd></div>
+            <div><dt>PLANNED · UNIFIED INTERFACE</dt><dd>Consistent commands, combined operational reports, standard error output, optional JSON reporting, and usage documentation.</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="case-study-section" id="conclusion" aria-labelledby="conclusion-title">
+        <h2 id="conclusion-title">12 / Conclusion</h2>
+        <div class="case-study-content">
+          <p>DevOps Toolkit takes an incremental approach to internal operational tooling: start with a focused read-only GitLab integration and build reusable foundations before adding platforms or broader access.</p>
+          <p>The documented implementation establishes project, pipeline, and job retrieval, pagination, shared HTTP handling, and initial trace sanitization. The next step is to strengthen security and reliability before expanding integration scope. Quantitative time savings have not been measured.</p>
+          <p><strong>Direction:</strong> build a secure, modular, read-only toolkit that helps engineers investigate DEV environment issues through a consistent interface.</p>
+          <a class="case-study-back" href="/#work"><span aria-hidden="true">←</span> Back to portfolio work</a>
+        </div>
+      </section>
+    </main>
+    <footer class="section-wrap"><div class="footer-bottom"><span>DENNA MANDELA</span><span>DEVOPS TOOLKIT / ENGINEERING CASE STUDY</span><a href="/">Portfolio home <span aria-hidden="true">↗</span></a></div></footer>
+  </body>
+</html>

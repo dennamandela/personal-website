@@ -6,6 +6,8 @@ const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 const outputRoot = path.join(projectRoot, 'dist');
 const publicFiles = [
   ['index.html', 'index.html'],
+  ['projects/devops-toolkit/index.html', 'projects/devops-toolkit/index.html'],
+  ['css/case-study.css', 'css/case-study.css'],
   ['js/main.js', 'js/main.js'],
   ['assets/images/favicon.svg', 'assets/images/favicon.svg'],
   ['assets/images/social-preview.svg', 'assets/images/social-preview.svg'],
