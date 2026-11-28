@@ -119,8 +119,9 @@
             <div class="workflow-map" role="img" aria-label="Workflow: load configuration, validate settings, test API connection, retrieve project, inspect pipeline history, retrieve jobs, fetch job trace, redact sensitive patterns, return sanitized results. Validation or API/network errors are handled and end the investigation.">
               <div class="workflow-step">Load runtime configuration</div><div class="workflow-step">Validate GitLab settings</div><div class="workflow-step">Test API connectivity</div><div class="workflow-step">Retrieve project information</div>
               <div class="workflow-step">Inspect pipeline history</div><div class="workflow-step">Retrieve pipeline jobs</div><div class="workflow-step">Fetch selected job trace</div><div class="workflow-step">Apply sensitive-data redaction</div>
-              <div class="workflow-step">Return sanitized results</div><div class="workflow-step workflow-step--error">Handle validation, API, or network error</div>
+              <div class="workflow-step">Return sanitized results</div>
             </div>
+            <p class="workflow-branch"><strong>ERROR PATH</strong> Validation or API/network errors are handled and end the investigation.</p>
             <figcaption id="workflow-caption">Pagination may span multiple pages when retrieving project or pipeline data. Errors at validation or request stages are handled and terminate the investigation path.</figcaption>
           </figure>
         </div>
