@@ -78,6 +78,43 @@ if ('IntersectionObserver' in window && navLinks.length) {
   observed.forEach(([section]) => observer.observe(section));
 }
 
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+const revealTargets = [...document.querySelectorAll(
+  '.experience-intro, .experience-timeline, .study-note, .work-intro, .initiative, .work-threads, .direction-intro, .career-path, .lab-area, .principles-main, .contact-main'
+)];
+let revealObserver = null;
+
+if (!motionPreference.matches) {
+  document.documentElement.classList.add('motion-ready');
+
+  if ('IntersectionObserver' in window && revealTargets.length) {
+    try {
+      revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+
+      revealTargets.forEach((target) => {
+        target.classList.add('reveal-on-scroll');
+        revealObserver.observe(target);
+      });
+    } catch {
+      document.documentElement.classList.remove('motion-ready');
+      revealTargets.forEach((target) => target.classList.remove('reveal-on-scroll', 'is-visible'));
+    }
+  }
+}
+
+motionPreference.addEventListener('change', (event) => {
+  if (!event.matches) return;
+  document.documentElement.classList.remove('motion-ready');
+  revealObserver?.disconnect();
+  revealTargets.forEach((target) => target.classList.remove('reveal-on-scroll', 'is-visible'));
+});
+
 const themeToggle = document.querySelector('.theme-toggle');
 const themePreferenceKey = 'portfolio-theme';
 const systemTheme = window.matchMedia('(prefers-color-scheme: light)');
