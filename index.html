@@ -2,1423 +2,225 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
-    <meta name="theme-color" content="#0b1020" />
-    <meta
-      name="description"
-      content="Denna Mandela — DevOps Engineer with 1 year and 5 months of combined DevOps experience as of 27 October 2026, currently at PT Adi Data Informatika on placement at PT Bank Negara Indonesia (Persero) Tbk."
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#101316" />
+    <meta name="description" content="Denna Mandela is a DevOps Engineer working on delivery and operations in a DEV environment, building toward reliable platforms for modern and AI-driven workloads." />
+    <link rel="canonical" href="https://dennamandela.vercel.app/" />
     <meta property="og:title" content="Denna Mandela — DevOps Engineer" />
-    <meta
-      property="og:description"
-      content="Infrastructure ownership, delivery automation, observability, and production operations."
-    />
+    <meta property="og:description" content="DevOps Engineer building reliable platforms for modern and AI-driven workloads." />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://dennamandela.vercel.app/" />
+    <meta property="og:site_name" content="Denna Mandela" />
+    <meta property="og:image" content="https://dennamandela.vercel.app/assets/images/social-preview.svg" />
+    <meta property="og:image:alt" content="Denna Mandela — DevOps Engineer building reliable platforms for modern and AI-driven workloads" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Denna Mandela — DevOps Engineer" />
+    <meta name="twitter:description" content="DevOps Engineer building reliable platforms for modern and AI-driven workloads." />
+    <meta name="twitter:image" content="https://dennamandela.vercel.app/assets/images/social-preview.svg" />
     <title>Denna Mandela — DevOps Engineer</title>
     <script>
       (() => {
         let theme;
-        try {
-          theme = localStorage.getItem("portfolio-theme");
-        } catch {}
+        try { theme = localStorage.getItem("portfolio-theme"); } catch {}
         if (theme !== "light" && theme !== "dark") {
-          theme = window.matchMedia("(prefers-color-scheme: light)").matches
-            ? "light"
-            : "dark";
+          theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
         }
         document.documentElement.dataset.theme = theme;
-        const themeColor = document.querySelector('meta[name="theme-color"]');
-        if (themeColor) themeColor.content = theme === "light" ? "#f4f6fc" : "#0b1020";
       })();
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=20261019" />
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
     <link rel="stylesheet" href="css/app.css" />
+    <script src="js/main.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <aside class="side-rail" aria-label="Site navigation">
-      <a class="rail-brand" href="#home" aria-label="Denna Mandela, home"
-        ><img src="assets/images/denna-mark.svg?v=20261019" alt="" width="36" height="36"
-      /></a>
-      <div class="rail-controls">
-        <button
-          class="rail-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="rail-nav"
-        >
-          <span></span><span></span><span class="sr-only">Toggle navigation</span>
-        </button>
-        <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
-          <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
-          </svg>
-          <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z" />
-            <path d="M16.5 3v4m-2-2h4" />
-          </svg>
-        </button>
-      </div>
-      <nav class="rail-nav" id="rail-nav" aria-label="Main navigation">
-        <a href="#about"><b>01</b><span>Profile</span></a>
-        <a href="#toolkit"><b>02</b><span>Stack</span></a>
-        <a href="#experience"><b>03</b><span>Experience</span></a>
-        <a href="#case-studies"><b>04</b><span>Field notes</span></a>
-        <a href="#principles"><b>05</b><span>Principles</span></a>
-        <a href="#contact"><b>06</b><span>Contact</span></a>
+
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="Denna Mandela, home">
+        <span class="brand-mark" aria-hidden="true">DM</span>
+        <span class="brand-caption">DEVOPS ENGINEER<span> / JAKARTA, ID</span></span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-label">Menu</span><span class="nav-toggle-icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="#experience">Experience</a>
+        <a href="#work">Selected work</a>
+        <a href="#labs">Labs &amp; direction</a>
+        <a href="#contact">Contact</a>
       </nav>
-      <div class="reading-progress" aria-hidden="true"><span></span></div>
-      <div class="rail-bottom">
-        <span class="availability"><i></i> OPEN TO OPPORTUNITIES</span
-        ><a href="mailto:denna.mandela13@gmail.com" aria-label="Email Denna"
-          ><span class="ui-icon ui-icon--rail" aria-hidden="true"
-            ><svg class="brand-glyph" viewBox="0 0 24 24" focusable="false">
-              <path d="M3.5 6.5h17v11h-17zM4 7l8 6 8-6" /></svg></span
-        ></a>
-      </div>
-    </aside>
-    <main id="main-content" class="page-shell">
-      <header class="hero" id="home">
-        <div class="hero-topline">
-          <span><i class="live-dot"></i> DEVOPS ENGINEER</span
-          ><span class="hero-location">JAKARTA, INDONESIA</span
-          ><span class="hero-code"
-            >INFRASTRUCTURE <i>&middot;</i> CI/CD
-            <i>&middot;</i> OBSERVABILITY</span
-          >
-        </div>
-        <div class="hero-heading">
-          <p class="hero-index">00 <span>&#8212;</span> BUILDING THE RUNWAY</p>
-          <div class="hero-copy">
-            <p class="hero-name">DENNA MANDELA</p>
-            <h1>
-              Make the path<br />to <em>production</em><br />feel
-              <span>intentional.</span>
-            </h1>
-            <p class="hero-intro">
-              I&#8217;m a DevOps Engineer at PT Adi Data Informatika, currently
-              on placement at PT Bank Negara Indonesia (Persero) Tbk. My previous DevOps role at PT CKL Indonesia
-              Raya covered delivery automation, infrastructure, production
-              operations, observability, and technical documentation in a
-              logistics environment.
-            </p>
-            <div class="hero-actions" role="group" aria-label="Primary actions">
-              <a class="hero-action hero-action--primary" href="#case-studies">
-                <span>VIEW SELECTED WORK</span><span aria-hidden="true">&#8595;</span>
-              </a>
-              <a class="hero-action hero-action--secondary" href="mailto:denna.mandela13@gmail.com">
-                <span>GET IN TOUCH</span><span aria-hidden="true">&#8599;</span>
-              </a>
-            </div>
+
+      <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+        <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/></svg>
+      </button>
+      <div class="scroll-progress" aria-hidden="true"><span></span></div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero section-wrap" id="home" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-mark"></span> DEVOPS ENGINEER <span class="eyebrow-separator">/</span> JAKARTA, INDONESIA</p>
+          <h1 id="hero-title">Building reliable<br/><em>platforms</em> for<br/>what comes next.</h1>
+          <p class="hero-positioning">DevOps Engineer building reliable platforms for modern and AI-driven workloads.</p>
+          <p class="hero-description">I support deployment and troubleshooting in a DEV environment on OpenShift. My next direction is Platform Engineering, grounded in reliability practices, with AI infrastructure as a long-term specialization.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#experience">Explore my experience <span aria-hidden="true">&#8595;</span></a>
+            <a class="text-link" href="mailto:denna.mandela13@gmail.com">Get in touch <span aria-hidden="true">&#8599;</span></a>
           </div>
-          <aside class="hero-console" aria-label="Professional summary">
-            <div class="console-head">
-              <span
-                ><i aria-hidden="true"></i> OPERATOR / PROFILE RECORD 001</span
-              >
-            </div>
-            <p class="console-state">
-              <span>STATUS</span
-              ><b><i aria-hidden="true"></i> OPEN TO OPPORTUNITIES</b>
-            </p>
-            <dl class="console-data">
-              <div>
-                <dt>ROLE</dt>
-                <dd>DevOps Engineer</dd>
+        </div>
+
+        <aside class="work-surface" aria-labelledby="surface-title">
+          <div class="surface-heading"><span id="surface-title">CURRENT WORKING CONTEXT</span><span>DEV / 01</span></div>
+          <p class="surface-note">Day-to-day delivery scope</p>
+          <div class="surface-row">
+            <span class="surface-index">01</span><span class="surface-kind">DELIVERY</span><strong>Runner <i>·</i> Harbor</strong>
+          </div>
+          <div class="surface-row">
+            <span class="surface-index">02</span><span class="surface-kind">WORKLOADS</span><strong>OpenShift <i>·</i> Pods</strong>
+          </div>
+          <div class="surface-row">
+            <span class="surface-index">03</span><span class="surface-kind">NETWORKING</span><strong>Service <i>·</i> Route <i>·</i> Nginx</strong>
+          </div>
+          <div class="surface-footer"><span>ACCESS</span><strong>DEVELOPER</strong><span class="surface-rule"></span><span>ENVIRONMENT</span><strong>DEV</strong></div>
+        </aside>
+
+        <div class="hero-footnote"><span>01 — PROFESSIONAL EXPERIENCE</span><span>BUILD <i>·</i> DEPLOY <i>·</i> TROUBLESHOOT <i>·</i> IMPROVE</span></div>
+      </section>
+
+      <section class="experience section-wrap" id="experience" aria-labelledby="experience-title">
+        <div class="experience-main">
+          <div class="section-intro experience-intro">
+            <div><p class="eyebrow">PROFESSIONAL EXPERIENCE</p><h2 id="experience-title">Operations are a<br/><em>team discipline.</em></h2></div>
+            <p class="section-deck">My current work centers on delivery support, troubleshooting, coordination, and improving how DevOps work gets done.</p>
+          </div>
+
+          <ol class="experience-timeline" aria-label="Professional experience timeline">
+            <li class="timeline-current">
+              <article class="current-role">
+                <div class="role-marker"><span class="role-live-dot" aria-hidden="true"></span><span>CURRENT ROLE</span><span class="role-date">26 OCT 2026 — PRESENT</span></div>
+                <div class="role-content">
+                  <div class="role-heading"><div><h3>DevOps Engineer</h3><p>Employer: PT Adi Data Informatika</p><p>Client assignment / work placement: PT Bank Negara Indonesia (Persero) Tbk</p></div><span class="role-env">DEV / OPENSHIFT</span></div>
+                  <p class="role-summary">I support application delivery and CI/CD workflows in DEV on OpenShift. My work includes deployments, pods, services, routes, runners, Harbor, and Nginx, alongside troubleshooting, technical coordination, and process improvement. My access level is Developer; I do not administer the cluster or underlying infrastructure.</p>
+                  <details class="environment-details"><summary>Supported application stack and DevOps toolchain</summary>
+                    <p><strong>Application stack:</strong> React frontend; Java and Spring Boot backend. These are application technologies in the environment I support, not a claim of frontend or backend development work.</p>
+                    <p><strong>DevOps toolchain:</strong> GitLab, Jenkins, GitLab CI, SonarQube, OpenShift, Nginx, Harbor, and Nexus. Hands-on involvement varies by tool.</p>
+                  </details>
+                </div>
+              </article>
+            </li>
+            <li class="timeline-entry">
+              <div class="timeline-date"><span>29 APR 2025</span><i aria-hidden="true"></i><span>20 OCT 2026</span></div>
+              <article class="timeline-copy"><p class="timeline-kicker">DEVOPS ENGINEER <span>· FIRST DEVOPS HIRE</span></p><h3>PT CKL Indonesia Raya</h3><p>Built and operated delivery workflows, containerized logistics services, secrets management, observability, and database backups.</p>
+                <details><summary>Responsibilities and tools</summary><ul><li>Maintained Jenkins pipelines and Docker images for AMD64 and ARM64.</li><li>Ran Docker Compose services and blue-green releases.</li><li>Worked with AWS EC2, RDS, S3, IAM, Vault, and Cloudflare.</li><li>Operated Prometheus, Grafana, Loki, Grafana Alloy, and Alertmanager.</li><li>Automated database backups with Bash and Cron; documented operating procedures.</li></ul></details>
+              </article>
+            </li>
+            <li class="timeline-entry">
+              <div class="timeline-date"><span>JUL 2024</span><i aria-hidden="true"></i><span>APR 2025</span></div>
+              <article class="timeline-copy"><p class="timeline-kicker">BACK END DEVELOPER</p><h3>PT Aneka Dasuib Jaya <span>(Java Super Food)</span></h3><p>Developed REST APIs and e-commerce features, including Google Maps integration, with deployment, logging, and production troubleshooting responsibilities.</p>
+                <details><summary>Selected tools</summary><p>Laravel, Docker, Redis, Nginx, Grafana, Loki, and Promtail.</p></details>
+              </article>
+            </li>
+            <li class="timeline-entry">
+              <div class="timeline-date"><span>MAY 2018</span><i aria-hidden="true"></i><span>AUG 2018</span></div>
+              <article class="timeline-copy"><p class="timeline-kicker">WEB DEVELOPER INTERN</p><h3>Shafira Corporation</h3><p>Developed and tested web features and contributed to a point-of-sale project through launch.</p>
+                <details><summary>Selected tools</summary><p>Bootstrap, PHP, MySQL, and CodeIgniter.</p></details>
+              </article>
+            </li>
+          </ol>
+          <aside class="study-note"><span>INDEPENDENT STUDY / 2022</span><p>Back-End Web Development, Skilvul #Tech4Impact / Kampus Merdeka Cycle 3. Covered Express.js, REST APIs, deployment, API documentation, and a full-stack final project.</p></aside>
+        </div>
+      </section>
+
+      <section class="work section-wrap" id="work" aria-labelledby="work-title">
+        <div class="work-main">
+          <div class="section-intro work-intro">
+            <div><p class="eyebrow">ENGINEERING IN PRACTICE</p><h2 id="work-title">Build the path.<br/><em>Make it repeatable.</em></h2></div>
+            <p class="section-deck">A workplace engineering initiative and selected examples from previous professional work. No internal system details are shown.</p>
+          </div>
+
+          <article class="initiative">
+            <div class="initiative-index"><span>WORKPLACE ENGINEERING INITIATIVE</span><span>DEV ENVIRONMENT</span></div>
+            <div class="initiative-body">
+              <div class="initiative-title"><div><p class="eyebrow">PYTHON <i>·</i> GITLAB API</p><h3>DevOps Toolkit</h3></div><span class="status-pill status-verified"><i></i> GITLAB IMPLEMENTED &amp; TESTED</span></div>
+              <p class="initiative-summary">A workplace engineering initiative to improve visibility and efficiency across DevOps activity in the BNI DEV environment. The GitLab API integration is implemented and has been tested successfully.</p>
+              <div class="capability-list" aria-label="Implemented GitLab API capabilities"><span>PROJECTS</span><span>PIPELINES</span><span>JOBS</span><span>JOB TRACES</span></div>
+              <div class="workflow-block">
+                <p class="timeline-kicker">IMPLEMENTED GITLAB API WORKFLOW</p>
+                <ol class="workflow-steps" aria-label="GitLab project, pipeline, jobs, and job traces">
+                  <li>Project</li><li>Pipeline</li><li>Jobs</li><li>Job traces</li>
+                </ol>
               </div>
-              <div>
-                <dt>EXPERIENCE</dt>
-                <dd>1 year, 5 months in DevOps (as of 27 October 2026)</dd>
-              </div>
-              <div>
-                <dt>BASE</dt>
-                <dd>Jakarta, Indonesia</dd>
-              </div>
-            </dl>
-            <div class="console-scope">
-              <span>OPERATING AREAS</span>
-              <p>INFRASTRUCTURE <i>/</i> DELIVERY <i>/</i> OPERATIONS</p>
+              <div class="planned-line"><span class="status-pill">PLANNED</span><p>Jenkins and Harbor integrations are planned; neither is implemented yet.</p></div>
+              <p class="privacy-note">No internal source code, hostnames, endpoints, project identifiers, credentials, tokens, or trace contents are published here.</p>
             </div>
-          </aside>
-        </div>
-        <div
-          class="hero-art"
-          role="group"
-          aria-labelledby="net-title"
-        >
-          <div class="art-stamp">
-            <span id="net-title">INFRASTRUCTURE <b>NETWORK</b></span
-            ><span>SIMULATED FLOW <b>&middot; NOT LIVE DATA</b></span>
-          </div>
-          <div class="net" data-net>
-            <!-- Wide layout (>1100px): lanes and packets in viewBox space; cards are HTML buttons on the same coordinates. -->
-            <svg
-              class="net-svg"
-              viewBox="0 0 1200 500"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <defs>
-                <pattern id="net-dots" width="24" height="24" patternUnits="userSpaceOnUse">
-                  <circle cx="1" cy="1" r="1" />
-                </pattern>
-                <radialGradient id="net-fade">
-                  <stop offset=".35" stop-color="#fff" />
-                  <stop offset="1" stop-color="#fff" stop-opacity="0" />
-                </radialGradient>
-                <mask id="net-mask">
-                  <rect x="-40" y="-40" width="1280" height="580" fill="url(#net-fade)" />
-                </mask>
-              </defs>
-              <g class="net-grid">
-                <rect x="-40" y="-40" width="1280" height="580" fill="url(#net-dots)" mask="url(#net-mask)" />
-              </g>
-              <g class="net-lanes">
-                <path id="ln-deploy" class="lane-path" data-link="cicd containers" d="M136 233H560" />
-                <path id="ln-health" class="lane-path lane-path--tel" data-link="cicd containers" d="M560 247H136" />
-                <path id="ln-data" class="lane-path" data-link="containers platform" d="M560 233C780 233 800 105 1010 105" />
-                <path id="ln-requests" class="lane-path" data-link="containers platform" d="M1010 119C800 119 780 247 560 247" />
-                <path id="ln-logs" class="lane-path lane-path--tel" data-link="containers observability" d="M560 233C780 233 800 361 1010 361" />
-                <path id="ln-scrape" class="lane-path lane-path--tel" data-link="containers observability" d="M1010 375C800 375 780 247 560 247" />
-                <path id="ln-probes" class="lane-path lane-path--tel" data-link="platform observability" d="M1003 368V112" />
-                <path id="ln-hostmetrics" class="lane-path lane-path--tel" data-link="platform observability" d="M1017 112V368" />
-                <path id="ln-alerts" class="lane-path lane-path--fb" data-link="observability cicd" d="M1010 368V455Q1010 485 980 485H166Q136 485 136 455V240" />
-              </g>
-              <g class="lane-labels">
-                <text data-link="cicd containers" x="348" y="224" text-anchor="middle">IMAGE · DEPLOY →</text>
-                <text data-link="cicd containers" x="348" y="268" text-anchor="middle">← HEALTH CHECK</text>
-                <text data-link="containers platform" x="770" y="165" text-anchor="end">RDS · S3</text>
-                <text data-link="containers platform" x="800" y="202">REQUESTS</text>
-                <text data-link="containers observability" x="790" y="285">LOGS · ALLOY</text>
-                <text data-link="containers observability" x="770" y="322" text-anchor="end">SCRAPE</text>
-                <text data-link="platform observability" x="990" y="244" text-anchor="end">PROBES</text>
-                <text data-link="platform observability" x="1030" y="244">HOST METRICS</text>
-                <text data-link="observability cicd" x="585" y="475" text-anchor="middle">ALERTS · FEEDBACK</text>
-              </g>
-              <g class="lane-packets">
-                <g class="pk pk--deliv" data-link="cicd containers"><rect x="-3" y="-3" width="6" height="6" /><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#ln-deploy" /></animateMotion></g>
-                <g class="pk pk--deliv" data-link="cicd containers"><rect x="-3" y="-3" width="6" height="6" /><animateMotion dur="3.2s" begin="-1.6s" repeatCount="indefinite"><mpath href="#ln-deploy" /></animateMotion></g>
-                <g class="pk pk--tel" data-link="cicd containers"><circle r="3" /><animateMotion dur="3.2s" begin="-.8s" repeatCount="indefinite"><mpath href="#ln-health" /></animateMotion></g>
-                <g class="pk pk--deliv" data-link="containers platform"><rect x="-3" y="-3" width="6" height="6" /><animateMotion dur="3.6s" begin="-1.2s" repeatCount="indefinite"><mpath href="#ln-data" /></animateMotion></g>
-                <g class="pk pk--deliv" data-link="containers platform"><rect x="-3" y="-3" width="6" height="6" /><animateMotion dur="3.6s" repeatCount="indefinite"><mpath href="#ln-requests" /></animateMotion></g>
-                <g class="pk pk--deliv" data-link="containers platform"><rect x="-3" y="-3" width="6" height="6" /><animateMotion dur="3.6s" begin="-1.8s" repeatCount="indefinite"><mpath href="#ln-requests" /></animateMotion></g>
-                <g class="pk pk--tel" data-link="containers observability"><circle r="3" /><animateMotion dur="3.6s" begin="-2.2s" repeatCount="indefinite"><mpath href="#ln-logs" /></animateMotion></g>
-                <g class="pk pk--tel" data-link="containers observability"><circle r="3" /><animateMotion dur="3.6s" begin="-.4s" repeatCount="indefinite"><mpath href="#ln-scrape" /></animateMotion></g>
-                <g class="pk pk--tel" data-link="platform observability"><circle r="3" /><animateMotion dur="2.4s" begin="-.6s" repeatCount="indefinite"><mpath href="#ln-probes" /></animateMotion></g>
-                <g class="pk pk--tel" data-link="platform observability"><circle r="3" /><animateMotion dur="2.4s" begin="-1.8s" repeatCount="indefinite"><mpath href="#ln-hostmetrics" /></animateMotion></g>
-                <g class="pk pk--fb" data-link="observability cicd"><rect x="-3" y="-3" width="6" height="6" transform="rotate(45)" /><animateMotion dur="7s" begin="-2s" repeatCount="indefinite"><mpath href="#ln-alerts" /></animateMotion></g>
-              </g>
-            </svg>
+          </article>
 
-            <button type="button" class="arch-node" data-node="cicd" style="--x: 11.333%; --y: 48%"
-              aria-pressed="false" aria-controls="net-detail"
-              data-detail="CI/CD · Jenkins builds Docker images for AMD64 and ARM64 and deploys them blue-green; the candidate is validated before traffic switches.">
-              <span class="arch-head"><b>01</b><span class="arch-title">CI/CD</span></span>
-              <span class="arch-sub"><span>Jenkins pipeline</span><small>DELIVERY</small></span>
-              <span class="arch-rows">
-                <span class="arch-row arch-row--stage"><i></i>build · amd64 / arm64</span>
-                <span class="arch-row arch-row--stage"><i></i>deploy · blue-green</span>
-                <span class="arch-row arch-row--stage"><i></i>validate candidate</span>
-              </span>
-            </button>
-            <div class="lane lane--1" data-link="cicd containers" aria-hidden="true">
-              <span class="lane-line lane-line--down"><i class="lpk lpk--deliv"></i></span>
-              <span class="lane-line lane-line--up"><i class="lpk lpk--tel"></i></span>
-              <small class="lane-label lane-label--down">IMAGE · DEPLOY ↓</small>
-              <small class="lane-label lane-label--up">↑ HEALTH CHECK</small>
-            </div>
-
-            <button type="button" class="arch-node arch-node--core" data-node="containers" style="--x: 46.667%; --y: 48%"
-              aria-pressed="false" aria-controls="net-detail"
-              data-detail="Containers · Docker and Docker Compose run the WMS, TMS, FMS, and VMS services. Blue is the active environment and green the release candidate; secrets come from HashiCorp Vault.">
-              <span class="arch-head"><b>02</b><span class="arch-title">Containers</span></span>
-              <span class="arch-sub"><span>Docker · Compose</span><small>RUNTIME</small></span>
-              <span class="arch-rows">
-                <span class="arch-row arch-row--on"><i></i>blue · active</span>
-                <span class="arch-row arch-row--standby"><i></i>green · candidate</span>
-                <span class="arch-row"><i></i>WMS · TMS · FMS · VMS</span>
-                <span class="arch-row"><i></i>secrets · Vault</span>
-              </span>
-            </button>
-            <div class="lane lane--2" data-link="containers platform" aria-hidden="true">
-              <span class="lane-line lane-line--down"><i class="lpk lpk--deliv"></i></span>
-              <span class="lane-line lane-line--up"><i class="lpk lpk--deliv"></i></span>
-              <small class="lane-label lane-label--down">RDS · S3 ↓</small>
-              <small class="lane-label lane-label--up">↑ REQUESTS</small>
-            </div>
-
-            <button type="button" class="arch-node" data-node="platform" style="--x: 84.167%; --y: 22.4%"
-              aria-pressed="false" aria-controls="net-detail"
-              data-detail="AWS / Cloudflare · Cloudflare handles DNS and SSL/TLS for services on AWS EC2; RDS holds the databases, S3 stores Bash/Cron backups, and IAM controls access.">
-              <span class="arch-head"><b>03</b><span class="arch-title">AWS / Cloudflare</span></span>
-              <span class="arch-sub"><span>EC2 hosts</span><small>EDGE · CLOUD</small></span>
-              <span class="arch-rows">
-                <span class="arch-row"><i></i>Cloudflare · DNS / TLS</span>
-                <span class="arch-row"><i></i>EC2 · RDS · S3 · IAM</span>
-                <span class="arch-row"><i></i>backups · cron → S3</span>
-              </span>
-            </button>
-            <div class="lane lane--3" data-link="platform observability" aria-hidden="true">
-              <span class="lane-line lane-line--down"><i class="lpk lpk--tel"></i></span>
-              <span class="lane-line lane-line--up"><i class="lpk lpk--tel"></i></span>
-              <small class="lane-label lane-label--down">HOST METRICS ↓</small>
-              <small class="lane-label lane-label--up">↑ PROBES</small>
-            </div>
-
-            <button type="button" class="arch-node" data-node="observability" style="--x: 84.167%; --y: 73.6%"
-              aria-pressed="false" aria-controls="net-detail"
-              data-detail="Observability · Prometheus scrapes services and exporters, Grafana Alloy ships logs to Loki, Grafana visualises both, and Alertmanager routes alerts back to delivery.">
-              <span class="arch-head"><b>04</b><span class="arch-title">Observability</span></span>
-              <span class="arch-sub"><span>Prometheus · Loki</span><small>SIGNALS</small></span>
-              <span class="arch-rows">
-                <span class="arch-row"><i></i>metrics · Prometheus</span>
-                <span class="arch-row"><i></i>logs · Alloy → Loki</span>
-                <span class="arch-row"><i></i>dashboards · Grafana</span>
-                <span class="arch-row"><i></i>alerts · Alertmanager</span>
-              </span>
-            </button>
-
-            <!-- Compact layout: links between non-adjacent cards run down the sides. -->
-            <div class="lane-side lane-side--left" data-link="containers observability" aria-hidden="true">
-              <i class="lpk lpk--tel lpk--side-down"></i><i class="lpk lpk--tel lpk--side-up"></i>
-            </div>
-            <div class="lane-side lane-side--right" data-link="observability cicd" aria-hidden="true">
-              <i class="lpk lpk--fb lpk--side-up"></i>
-            </div>
-          </div>
-          <div class="net-legend">
-            <span><i class="lg lg--deliv"></i>delivery · traffic</span>
-            <span><i class="lg lg--tel"></i>health · telemetry</span>
-            <span><i class="lg lg--fb"></i>alert feedback</span>
-          </div>
-          <p class="net-detail" id="net-detail" aria-live="polite">
-            Conceptual model: CI/CD deploys to containers on AWS behind
-            Cloudflare, and observability signals feed back into delivery.
-          </p>
-        </div>
-        <div class="hero-bottomline">
-          <span>BUILD <i>·</i> RELEASE <i>·</i> OBSERVE <i>·</i> IMPROVE</span
-          ><a href="#about" aria-label="Scroll to profile"
-            >SCROLL TO PROFILE <b>↓</b></a
-          >
-        </div>
-      </header>
-
-      <section
-        class="manifesto section-band"
-        id="about"
-        aria-labelledby="about-title"
-      >
-        <div class="section-marker">
-          <span>01</span><i></i><small>PROFILE</small>
-        </div>
-        <div class="manifesto-body">
-          <p class="kicker">OPERATIONS SHOULD BE LEGIBLE</p>
-          <h2 id="about-title">
-            Reliable systems are built in the details <em>between teams.</em>
-          </h2>
-          <div class="manifesto-columns">
-            <p>
-              My DevOps experience spans CI/CD, cloud infrastructure,
-              containers, and observability. I care about the
-              parts of shipping software that are easy to overlook: how a change
-              is built, how it reaches production, and how the team can tell it
-              is healthy once it is there.
-            </p>
-            <p>
-              At PT CKL Indonesia Raya, I built Jenkins pipelines, ran Docker
-              services with blue&#8209;green deployment, managed secrets with
-              HashiCorp Vault, and operated metrics, logs, and alerts with
-              Prometheus, Grafana, and Loki. I aim for setups that are
-              repeatable, observable, and easy to recover, and documented well
-              enough for someone else to run.
-            </p>
-          </div>
-          <div class="identity-line">
-            <span
-              ><b>Denna Mandela</b
-              ><small>DevOps Engineer <i>·</i> Jakarta, Indonesia</small></span
-            ><a
-              href="https://www.linkedin.com/in/dennamandela/"
-              target="_blank"
-              rel="noopener noreferrer"
-              ><span>LINKEDIN PROFILE</span
-              ><span class="ui-icon" aria-hidden="true"
-                ><svg
-                  class="brand-glyph brand-glyph--fill"
-                  viewBox="0 0 24 24"
-                  focusable="false"
-                >
-                  <path
-                    d="M5.4 3.6a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2ZM3.7 9h3.4v11.3H3.7zM9.2 9h3.3v1.5h.1c.5-.9 1.6-1.8 3.3-1.8 3.5 0 4.1 2.3 4.1 5.3v6.3h-3.5v-5.6c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8v5.7H9.2z"
-                  /></svg></span
-            ></a>
+          <h3 class="previous-work-heading">PREVIOUS ROLE / SELECTED CONTRIBUTIONS</h3>
+          <div class="work-threads">
+            <article class="work-thread work-thread--wide">
+              <span class="thread-number">02 / PREVIOUS ROLE</span><div><p class="eyebrow">DELIVERY</p><h3>Release workflows</h3><p>Jenkins pipelines produced multi-architecture Docker images; Docker Compose services used a blue-green release approach.</p></div><span class="thread-tools">JENKINS <i>·</i> DOCKER <i>·</i> COMPOSE</span>
+            </article>
+            <article class="work-thread">
+              <span class="thread-number">03 / PREVIOUS ROLE</span><div><p class="eyebrow">VISIBILITY</p><h3>Operational signals</h3><p>Metrics, centralized logs, dashboards, and alerts supported production investigation.</p></div><span class="thread-tools">PROMETHEUS <i>·</i> GRAFANA <i>·</i> LOKI</span>
+            </article>
+            <article class="work-thread">
+              <span class="thread-number">04 / PREVIOUS ROLE</span><div><p class="eyebrow">RECOVERY</p><h3>Backup &amp; documentation</h3><p>Automated database backups and documented procedures supported repeatable operations. No restore-test outcome is claimed.</p></div><span class="thread-tools">BASH <i>·</i> CRON <i>·</i> S3</span>
+            </article>
           </div>
         </div>
       </section>
 
-      <section
-        class="stack-section section-band"
-        id="toolkit"
-        aria-labelledby="toolkit-title"
-      >
-        <div class="section-marker">
-          <span>02</span><i></i><small>TOOLKIT</small>
-        </div>
-        <div class="stack-body">
-          <div class="section-heading">
-            <div>
-              <p class="kicker">PRACTICAL TOOLING</p>
-              <h2 id="toolkit-title">The working <em>set.</em></h2>
-            </div>
-            <p>
-              Services and tools used across infrastructure, delivery,
-              telemetry, and security.
-            </p>
+      <section class="direction section-wrap" id="labs" aria-labelledby="labs-title">
+        <div class="direction-main">
+          <div class="section-intro direction-intro">
+            <div><p class="eyebrow">LEARNING ROADMAP</p><h2 id="labs-title">Grow the<br/><em>operating surface.</em></h2></div>
+            <p class="section-deck">The next steps build on my DevOps foundation. These labs are planned learning areas, not production experience.</p>
           </div>
-          <div class="stack-list">
-            <div class="stack-row">
-              <span class="stack-number">A / 01</span>
-              <h3>
-                <svg
-                  class="tech-icon"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path
-                    d="M6.5 18h10.8a3.7 3.7 0 0 0 .3-7.4 5.7 5.7 0 0 0-11-.8A4.1 4.1 0 0 0 6.5 18Z"
-                  />
-                  <path d="M8 21h8" /></svg
-                ><span>Cloud &amp; infrastructure</span>
-              </h3>
-              <ul class="tool-set" aria-label="Cloud and infrastructure tools">
-                <li class="tool-item">
-                  <span class="tool-logo tool-logo--aws" aria-hidden="true"
-                    ><img
-                      src="assets/images/aws-logo.svg"
-                      alt=""
-                      loading="lazy"
-                      decoding="async" /></span
-                  ><span class="tool-name">AWS</span>
-                </li>
-                <li class="tool-item"><span class="tool-name">EC2</span></li>
-                <li class="tool-item"><span class="tool-name">RDS</span></li>
-                <li class="tool-item"><span class="tool-name">S3</span></li>
-                <li class="tool-item"><span class="tool-name">IAM</span></li>
-                <li class="tool-item">
-                  <span class="tool-logo" aria-hidden="true"
-                    ><img
-                      src="https://cdn.simpleicons.org/terraform"
-                      alt=""
-                      loading="lazy"
-                      decoding="async" /></span
-                  ><span class="tool-name">Terraform</span
-                  ><small class="learning-tag">LEARNING</small>
-                </li>
-              </ul>
-              <span class="stack-cross ui-icon" aria-hidden="true"
-                >&#8599;</span
-              >
-            </div>
-            <div class="stack-row">
-              <span class="stack-number">A / 02</span>
-              <h3>
-                <svg
-                  class="tech-icon"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <rect x="3.5" y="4.5" width="17" height="12" rx="1.5" />
-                  <path d="m8 9 2.5 2-2.5 2m5 0h3M8 20h8" /></svg
-                ><span>Containers &amp; delivery</span>
-              </h3>
-              <ul class="tool-set" aria-label="Containers and delivery tools">
-                <li class="tool-item">
-                  <span class="tool-logo" aria-hidden="true"
-                    ><img
-                      src="https://cdn.simpleicons.org/linux"
-                      alt=""
-                      loading="lazy"
-                      decoding="async" /></span
-                  ><span class="tool-name">Linux</span>
-                </li>
-                <li class="tool-item">
-                  <span class="tool-logo" aria-hidden="true"
-                    ><img
-                      src="https://cdn.simpleicons.org/docker/2496ED"
-                      alt=""
-                      loading="lazy"
-                      decoding="async" /></span
-                  ><span class="tool-name">Docker</span>
-                </li>
-                <li class="tool-item">
-                  <span class="tool-name">Docker Compose</span>
-                </li>
-                <li class="tool-item">
-                  <span class="tool-logo" aria-hidden="true"
-                    ><img
-                      src="https://cdn.simpleicons.org/kubernetes"
-                      alt=""
-                      loading="lazy"
-                      decoding="async" /></span
-                  ><span class="tool-name">Kubernetes</span
-                  ><small class="learning-tag">LEARNING</small>
-                </li>
-                <li class="tool-item">
-                  <span class="tool-logo" aria-hidden="true"
-                    ><img
-                      src="https://cdn.simpleicons.org/jenkins"
-                      alt=""
-                      loading="lazy"
-                      decoding="async" /></span
-                  ><span class="tool-name">Jenkins</span>
-                </li>
-                <li class="tool-item">
-                  <span class="tool-logo" aria-hidden="true"
-                    ><img
-                      src="https://cdn.simpleicons.org/ansible"
-                      alt=""
-                      loading="lazy"
-                      decoding="async" /></span
-                  ><span class="tool-name">Ansible</span>
-                </li>
-                <li class="tool-item">
-                  <span class="tool-logo" aria-hidden="true"
-                    ><img
-                      src="https://cdn.simpleicons.org/git/F05032"
-                      alt=""
-                      loading="lazy"
-                      decoding="async" /></span
-                  ><span class="tool-name">Git</span>
-                </li>
-              </ul>
-              <span class="stack-cross ui-icon" aria-hidden="true"
-                >&#8599;</span
-              >
-            </div>
-            <div class="stack-row">
-              <span class="stack-number">A / 03</span>
-              <h3>
-                <svg
-                  class="tech-icon"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path d="M3.5 12h3l2-5 4 10 2.5-7 1.5 2h4" />
-                  <path d="M3.5 4.5h17v15h-17z" /></svg
-                ><span>Observability</span>
-              </h3>
-              <ul class="tool-set" aria-label="Observability tools">
-                <li class="tool-item">
-                  <span class="tool-logo" aria-hidden="true"
-                    ><img
-                      src="https://cdn.simpleicons.org/prometheus"
-                      alt=""
-                      loading="lazy"
-                      decoding="async" /></span
-                  ><span class="tool-name">Prometheus</span>
-                </li>
-                <li class="tool-item">
-                  <span class="tool-logo" aria-hidden="true"
-                    ><img
-                      src="https://cdn.simpleicons.org/grafana"
-                      alt=""
-                      loading="lazy"
-                      decoding="async" /></span
-                  ><span class="tool-name">Grafana</span>
-                </li>
-                <li class="tool-item">
-                  <span class="tool-name">Alertmanager</span>
-                </li>
-                <li class="tool-item">
-                  <span class="tool-name">Blackbox Exporter</span>
-                </li>
-                <li class="tool-item">
-                  <span class="tool-name">Node Exporter</span>
-                </li>
-                <li class="tool-item">
-                  <span class="tool-logo tool-logo--wide" aria-hidden="true"
-                    ><img
-                      src="https://grafana.com/static/img/logos/logo-loki.svg"
-                      alt=""
-                      loading="lazy"
-                      decoding="async" /></span
-                  ><span class="tool-name">Loki</span>
-                </li>
-                <li class="tool-item">
-                  <span class="tool-name">Grafana Alloy</span>
-                </li>
-              </ul>
-              <span class="stack-cross ui-icon" aria-hidden="true"
-                >&#8599;</span
-              >
-            </div>
-            <div class="stack-row">
-              <span class="stack-number">A / 04</span>
-              <h3>
-                <svg
-                  class="tech-icon"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path
-                    d="M12 3.5 19 6v5.7c0 4.1-2.8 7.1-7 8.8-4.2-1.7-7-4.7-7-8.8V6l7-2.5Z"
-                  />
-                  <path d="m9 12 2 2 4-4" /></svg
-                ><span>Security &amp; networking</span>
-              </h3>
-              <ul class="tool-set" aria-label="Security and networking tools">
-                <li class="tool-item">
-                  <span class="tool-logo" aria-hidden="true"
-                    ><img
-                      src="https://cdn.simpleicons.org/vault"
-                      alt=""
-                      loading="lazy"
-                      decoding="async" /></span
-                  ><span class="tool-name">HashiCorp Vault</span>
-                </li>
-                <li class="tool-item">
-                  <span class="tool-logo" aria-hidden="true"
-                    ><img
-                      src="https://cdn.simpleicons.org/cloudflare/F38020"
-                      alt=""
-                      loading="lazy"
-                      decoding="async" /></span
-                  ><span class="tool-name">Cloudflare</span>
-                </li>
-                <li class="tool-item">
-                  <span class="tool-logo" aria-hidden="true"
-                    ><img
-                      src="https://cdn.simpleicons.org/nginx"
-                      alt=""
-                      loading="lazy"
-                      decoding="async" /></span
-                  ><span class="tool-name">Nginx</span>
-                </li>
-              </ul>
-              <span class="stack-cross ui-icon" aria-hidden="true"
-                >&#8599;</span
-              >
-            </div>
-            <div class="stack-row">
-              <span class="stack-number">A / 05</span>
-              <h3>
-                <svg
-                  class="tech-icon"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <ellipse cx="12" cy="5.5" rx="7.5" ry="3" />
-                  <path
-                    d="M4.5 5.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6M4.5 11.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"
-                  /></svg
-                ><span>Databases &amp; caching</span>
-              </h3>
-              <ul class="tool-set" aria-label="Databases and caching tools">
-                <li class="tool-item">
-                  <span class="tool-logo" aria-hidden="true"
-                    ><img
-                      src="https://cdn.simpleicons.org/mysql/4479A1"
-                      alt=""
-                      loading="lazy"
-                      decoding="async" /></span
-                  ><span class="tool-name">MySQL</span>
-                </li>
-                <li class="tool-item">
-                  <span class="tool-logo" aria-hidden="true"
-                    ><img
-                      src="https://cdn.simpleicons.org/postgresql/4169E1"
-                      alt=""
-                      loading="lazy"
-                      decoding="async" /></span
-                  ><span class="tool-name">PostgreSQL</span>
-                </li>
-                <li class="tool-item">
-                  <span class="tool-logo" aria-hidden="true"
-                    ><img
-                      src="https://cdn.simpleicons.org/redis/FF4438"
-                      alt=""
-                      loading="lazy"
-                      decoding="async" /></span
-                  ><span class="tool-name">Redis</span>
-                </li>
-              </ul>
-              <span class="stack-cross ui-icon" aria-hidden="true"
-                >&#8599;</span
-              >
+          <ol class="career-path" aria-label="Career direction from current role to long-term specialization">
+            <li class="path-step path-current"><span>NOW · CURRENT ROLE</span><strong>DevOps Engineer</strong></li>
+            <li class="path-step"><span>NEXT · DIRECTION</span><strong>Platform Engineering</strong></li>
+            <li class="path-step"><span>FURTHER DEVELOPMENT</span><strong>Reliability / SRE</strong></li>
+            <li class="path-step path-longterm"><span>LONG TERM</span><strong>AI Infrastructure / MLOps / GenAI</strong></li>
+          </ol>
+          <div class="lab-area">
+            <div class="lab-heading"><p class="eyebrow">LEARNING AREAS</p><h3>Build experience through focused labs.</h3></div>
+            <div class="lab-list">
+              <article class="lab-row">
+                <div class="lab-count">LAB / 01</div><div class="lab-description"><h4>Platform Engineering</h4><p>Kubernetes, OpenShift, Docker, GitOps, Argo CD, and infrastructure as code.</p><p class="lab-current">Current study: Kubernetes and Terraform.</p></div><span class="status-pill">PLANNED</span>
+              </article>
+              <article class="lab-row">
+                <div class="lab-count">LAB / 02</div><div class="lab-description"><h4>Reliability &amp; Observability</h4><p>Prometheus, Grafana, Loki, OpenTelemetry, monitoring, and troubleshooting.</p><p class="lab-current">Learning direction: SLI, SLO, and error budgets.</p></div><span class="status-pill">PLANNED</span>
+              </article>
+              <article class="lab-row">
+                <div class="lab-count">LAB / 03</div><div class="lab-description"><h4>AI Infrastructure</h4><p>MLflow, model deployment, LLM serving, vLLM, RAG, and AI workload orchestration.</p><p class="lab-current">Long-term specialization; no production experience claimed.</p></div><span class="status-pill">PLANNED</span>
+              </article>
             </div>
           </div>
         </div>
       </section>
 
-      <section
-        class="career-section section-band"
-        id="experience"
-        aria-labelledby="career-title"
-      >
-        <div class="section-marker">
-          <span>03</span><i></i><small>EXPERIENCE</small>
-        </div>
-        <div class="career-body">
-          <div class="section-heading">
-            <div>
-              <p class="kicker">DEVOPS &amp; BACKEND EXPERIENCE</p>
-              <h2 id="career-title">
-                Infrastructure, delivery,<br /><em>production operations.</em>
-              </h2>
-            </div>
-            <span class="tenure-stamp"
-              ><b>1y 5m</b
-              ><span class="tenure-copy"
-                ><small>COMBINED DEVOPS TENURE</small
-                ><small class="tenure-since">AS OF 27 OCT 2026</small></span
-              ></span
-            >
-          </div>
-
-          <h3 class="career-group" id="production-experience">
-            <span>PRODUCTION EXPERIENCE</span><small>4 ROLES</small>
-          </h3>
-
-          <article class="career-entry">
-            <div class="career-date">
-              <span>01 / 26 OCT 2026 &mdash; PRESENT</span><i></i>
-            </div>
-            <div class="career-description">
-              <p class="company-line">
-                PT ADI DATA INFORMATIKA <span>&middot; PT BANK NEGARA INDONESIA (PERSERO) TBK PLACEMENT</span>
-              </p>
-              <h4>DevOps Engineer</h4>
-              <p class="career-role">Current position <i>&middot;</i> Placement at PT Bank Negara Indonesia (Persero) Tbk</p>
-              <p>
-                Technology landscape introduced in the PT Bank Negara Indonesia (Persero) Tbk environment:
-                Jenkins, Nexus, NGINX, F5, OpenShift Container Platform (OCP),
-                and SonarQube. This is environment context; specific
-                implementation responsibilities are not listed here.
-              </p>
-            </div>
-          </article>
-
-          <article class="career-entry">
-            <div class="career-date">
-              <span>02 / 29 APR 2025 &mdash; 20 OCT 2026</span><i></i>
-            </div>
-            <div class="career-description">
-              <p class="company-line">
-                PT CKL INDONESIA RAYA <span>&middot; LOGISTICS</span>
-              </p>
-              <h4>DevOps Engineer</h4>
-              <p class="career-role">
-                First DevOps hire
-              </p>
-              <p>
-                Build and run the delivery pipeline, container runtime,
-                secrets management, observability stack, and database backups
-                for the company&#8217;s logistics applications.
-              </p>
-              <ul>
-                <li>
-                  Build and maintain Jenkins CI/CD pipelines that produce Docker
-                  images for AMD64 and ARM64.
-                </li>
-                <li>
-                  Run services with Docker and Docker Compose, releasing the
-                  Warehouse (WMS), Transport (TMS), Fleet (FMS), and Vendor (VMS)
-                  Management Systems through blue-green deployment.
-                </li>
-                <li>
-                  Work with AWS EC2, RDS, S3, and IAM for compute, databases,
-                  object storage, and access management.
-                </li>
-                <li>Manage application secrets with HashiCorp Vault.</li>
-                <li>Manage DNS and SSL/TLS through Cloudflare.</li>
-                <li>
-                  Operate monitoring, logging, and alerting with Prometheus,
-                  Grafana, Loki, Grafana Alloy, and Alertmanager.
-                </li>
-                <li>
-                  Automate database backups to Amazon S3 with Bash scripts
-                  scheduled by Cron.
-                </li>
-                <li>
-                  Document deployment and operational procedures so they can be
-                  repeated.
-                </li>
-              </ul>
-              <div class="career-tools">
-                JENKINS / DOCKER / DOCKER COMPOSE / AMD64 &middot; ARM64 / AWS /
-                EC2 / RDS / S3 / IAM / HASHICORP VAULT / CLOUDFLARE / PROMETHEUS
-                / GRAFANA / LOKI / GRAFANA ALLOY / ALERTMANAGER / BASH / CRON
-              </div>
-            </div>
-          </article>
-
-          <article class="career-entry">
-            <div class="career-date">
-              <span>03 / JUL 2024 &mdash; APR 2025</span><i></i>
-            </div>
-            <div class="career-description">
-              <p class="company-line">
-                PT Aneka Dasuib Jaya <span>(Java Super Food)</span>
-              </p>
-              <h4>Back End Developer</h4>
-              <p class="career-role">
-                9 months <i>&middot;</i> Tangerang, Banten
-              </p>
-              <p>
-                Developed RESTful APIs and e-commerce features, including Google
-                Maps integration, and worked on product search and application
-                performance.
-              </p>
-              <ul>
-                <li>
-                  Set up centralized logging with Grafana, Loki, and Promtail.
-                </li>
-                <li>
-                  Used Docker and Redis with Laravel services and configured
-                  Nginx.
-                </li>
-                <li>
-                  Handled deployments, automated backups, and production
-                  troubleshooting.
-                </li>
-              </ul>
-              <div class="career-tools">
-                LARAVEL / RESTFUL API / GOOGLE MAPS / GRAFANA / LOKI / PROMTAIL
-                / DOCKER / REDIS / NGINX
-              </div>
-            </div>
-          </article>
-
-          <article class="career-entry">
-            <div class="career-date">
-              <span>04 / MAY &mdash; AUG 2018</span><i></i>
-            </div>
-            <div class="career-description">
-              <p class="company-line">SHAFIRA CORPORATION</p>
-              <h4>Web Developer Intern</h4>
-              <p class="career-role">
-                4 months <i>&middot;</i> Bandung, Jawa Barat
-              </p>
-              <p>
-                Developed web features with Bootstrap, PHP, MySQL, and
-                CodeIgniter; contributed to a Point of Sale project through its
-                launch.
-              </p>
-              <ul>
-                <li>Tested and debugged web features.</li>
-                <li>Prepared project documentation.</li>
-              </ul>
-              <div class="career-tools">
-                BOOTSTRAP / PHP / MYSQL / CODEIGNITER
-              </div>
-            </div>
-          </article>
-
-          <h3 class="career-group" id="independent-study">
-            <span>INDEPENDENT STUDY</span><small>OUTSIDE PRODUCTION ROLES</small>
-          </h3>
-
-          <article class="career-entry career-entry--study">
-            <div class="career-date">
-              <span>01 / AUG &mdash; DEC 2022</span><i></i>
-            </div>
-            <div class="career-description">
-              <p class="company-line">
-                SKILVUL #TECH4IMPACT <span>&middot; KAMPUS MERDEKA</span>
-              </p>
-              <h4>Back-End Web Development</h4>
-              <p class="career-role">
-                Independent Study <i>&middot;</i> Kampus Merdeka Cycle 3
-              </p>
-              <p>
-                Completed backend study covering Express.js, RESTful API
-                development, deployment, and API documentation, with a
-                full-stack final project.
-              </p>
-              <div class="career-tools">
-                EXPRESS.JS / RESTFUL API / DEPLOYMENT / API DOCUMENTATION /
-                FULL-STACK FINAL PROJECT
-              </div>
-            </div>
-          </article>
-
-          <h3 class="career-group" id="currently-learning">
-            <span>CURRENTLY LEARNING</span><small>NOT USED IN PRODUCTION</small>
-          </h3>
-
-          <article class="career-entry career-entry--study">
-            <div class="career-date">
-              <span>01 / IN PROGRESS</span><i></i>
-            </div>
-            <div class="career-description">
-              <h4>Kubernetes &amp; Terraform</h4>
-              <p>
-                Studying container orchestration with Kubernetes and
-                infrastructure as code with Terraform. Neither is part of my
-                production responsibilities yet.
-              </p>
-              <div class="career-tools">KUBERNETES / TERRAFORM</div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section
-        class="fieldnotes-section section-band"
-        id="case-studies"
-        aria-labelledby="fieldnotes-title"
-      >
-        <div class="section-marker">
-          <span>04</span><i></i><small>FIELD NOTES</small>
-        </div>
-        <div class="fieldnotes-body">
-          <div class="section-heading">
-            <div>
-              <p class="kicker">SELECTED ENGINEERING WORK</p>
-              <h2 id="fieldnotes-title">
-                Work, traced<br /><em>to its moving parts.</em>
-              </h2>
-            </div>
-            <p>
-              Each note starts with the work and why it matters. Open the detail
-              row for my role, tools, and scope; diagrams show the idea without
-              exposing private system details.
-            </p>
-          </div>
-
-          <article class="log-entry">
-            <div class="log-rail">
-              <span>LOG / 01</span><i></i><small>DELIVERY</small>
-            </div>
-            <div class="log-main">
-              <p class="log-class">CONTINUOUS DELIVERY <span>01—A</span></p>
-              <h3>CI/CD &amp; Containerized Production Releases</h3>
-              <p class="log-summary">
-                Jenkins pipelines produce AMD64 and ARM64 Docker images.
-                Docker Compose runs production services released through a
-                blue-green flow, with the candidate validated before traffic
-                switches.
-              </p>
-              <details class="log-details"><summary>View focus, role &amp; tools</summary>
-              <div class="log-specs">
-                <div>
-                  <b>FOCUS</b>
-                  <p>
-                    Jenkins pipelines build Docker images for AMD64 and ARM64.
-                  </p>
-                </div>
-                <div>
-                  <b>ROLE</b>
-                  <p>
-                    Run Docker Compose services and release through a blue-green
-                    deployment approach.
-                  </p>
-                </div>
-                <div>
-                  <b>TOOLING</b>
-                  <p>Jenkins, Docker, and Docker Compose.</p>
-                </div>
-                <div>
-                  <b>BOUNDARY</b>
-                  <p>
-                    Internal service names, pipeline stages, and routing details
-                    are omitted from this conceptual view.
-                  </p>
-                </div>
-              </div>
-              <div class="log-tools">
-                JENKINS <i>/</i> DOCKER <i>/</i> DOCKER COMPOSE
-              </div>
-              </details>
-            </div>
-            <div class="log-diagram">
-              <span class="diagram-caption">RELEASE FLOW / CONCEPTUAL</span>
-              <ol class="flow-sequence" aria-label="Illustrative release flow">
-                <li class="flow-node">SOURCE CHANGE<small>CODE</small></li>
-                <li class="flow-node flow-node--active">
-                  CI/CD<small>JENKINS</small>
-                </li>
-                <li class="flow-node">CONTAINER IMAGE<small>DOCKER</small></li>
-                <li class="flow-node">
-                  PRODUCTION RELEASE<small>DEPLOY</small>
-                </li>
-              </ol>
-              <small class="diagram-disclaimer"
-                >A simplified sequence, not a specification of pipeline
-                stages.</small
-              >
-            </div>
-          </article>
-
-          <article class="log-entry">
-            <div class="log-rail">
-              <span>LOG / 02</span><i></i><small>RELEASE</small>
-            </div>
-            <div class="log-main">
-              <p class="log-class">BACKEND SERVICES <span>02—B</span></p>
-              <h3>Blue-Green Deployment Approach</h3>
-              <p class="log-summary">
-                Separate active and candidate environments make it possible to
-                validate a release before service traffic switches.
-              </p>
-              <details class="log-details"><summary>View focus, role &amp; tools</summary>
-              <div class="log-specs">
-                <div>
-                  <b>APPROACH</b>
-                  <p>
-                    Keep active and candidate environments distinct during a
-                    release.
-                  </p>
-                </div>
-                <div>
-                  <b>RELEASE PATH</b>
-                  <p>Validate a candidate before switching service traffic.</p>
-                </div>
-                <div>
-                  <b>TOOLING</b>
-                  <p>Jenkins and Docker.</p>
-                </div>
-                <div>
-                  <b>BOUNDARY</b>
-                  <p>
-                    Routing, validation, and rollback details are not
-                    represented.
-                  </p>
-                </div>
-              </div>
-              <div class="log-tools">JENKINS <i>/</i> DOCKER</div>
-              </details>
-            </div>
-            <div class="log-diagram">
-              <span class="diagram-caption"
-                >ENVIRONMENT SWITCH / CONCEPTUAL</span
-              >
-              <div
-                class="bluegreen"
-                role="group"
-                aria-label="Conceptual blue-green environments"
-              >
-                <div>
-                  <small>ACTIVE</small><b>BLUE</b><span>current service</span>
-                </div>
-                <i aria-hidden="true">⇄</i>
-                <div class="candidate">
-                  <small>CANDIDATE</small><b>GREEN</b
-                  ><span>release candidate</span>
-                </div>
-              </div>
-              <div class="switch-line">
-                TRAFFIC SWITCH <b>AFTER VALIDATION</b>
-              </div>
-              <small class="diagram-disclaimer"
-                >Illustrates the approach; it does not specify routing or claim
-                a release outcome.</small
-              >
-            </div>
-          </article>
-
-          <article class="log-entry">
-            <div class="log-rail">
-              <span>LOG / 03</span><i></i><small>OBSERVE</small>
-            </div>
-            <div class="log-main">
-              <p class="log-class">PRODUCTION VISIBILITY <span>03—C</span></p>
-              <h3>Infrastructure Monitoring &amp; Centralized Logs</h3>
-              <p class="log-summary">
-                Prometheus metrics, Grafana dashboards, Loki logs shipped by
-                Grafana Alloy, and Alertmanager alerts support production
-                investigation.
-              </p>
-              <details class="log-details"><summary>View focus, role &amp; tools</summary>
-              <div class="log-specs">
-                <div>
-                  <b>METRICS</b>
-                  <p>
-                    Prometheus collects metrics; Grafana provides dashboards and
-                    exploration.
-                  </p>
-                </div>
-                <div>
-                  <b>LOGS</b>
-                  <p>
-                    Grafana Alloy ships logs to Loki for centralized review.
-                  </p>
-                </div>
-                <div>
-                  <b>INVESTIGATION</b>
-                  <p>
-                    Use metrics, centralized logs, and Alertmanager alerts to
-                    investigate production behavior.
-                  </p>
-                </div>
-                <div>
-                  <b>BOUNDARY</b>
-                  <p>
-                    Diagram shows a conceptual signal path, not exact collection
-                    or storage configuration.
-                  </p>
-                </div>
-              </div>
-              <div class="log-tools">
-                PROMETHEUS <i>/</i> GRAFANA <i>/</i> LOKI <i>/</i> GRAFANA ALLOY <i>/</i>
-                ALERTMANAGER
-              </div>
-              </details>
-            </div>
-            <div class="log-diagram">
-              <span class="diagram-caption">SIGNAL PATH / CONCEPTUAL</span>
-              <div class="signal-map" role="group" aria-label="Conceptual signal path">
-                <div class="signal-source">HOSTS &amp; SERVICES</div>
-                <div class="signal-branches">
-                  <span><small>METRICS</small><b>PROMETHEUS</b><small>ALERTS <i>→</i> ALERTMANAGER</small></span>
-                  <span
-                    ><small>LOGS</small><b>ALLOY <i>→</i> LOKI</b></span
-                  >
-                </div>
-                <div class="signal-dashboard">
-                  GRAFANA <small>EXPLORE / DASHBOARDS</small>
-                </div>
-              </div>
-              <small class="diagram-disclaimer"
-                >Illustrative relationships only; monitoring coverage is not
-                implied.</small
-              >
-            </div>
-          </article>
-
-          <article class="log-entry">
-            <div class="log-rail">
-              <span>LOG / 04</span><i></i><small>CLOUD</small>
-            </div>
-            <div class="log-main">
-              <p class="log-class">
-                INFRASTRUCTURE &amp; ACCESS <span>04—D</span>
-              </p>
-              <h3>AWS Infrastructure &amp; Access</h3>
-              <p class="log-summary">
-                A clear view of the AWS building blocks used for operations:
-                compute, data, object storage, and access.
-              </p>
-              <details class="log-details"><summary>View focus, role &amp; tools</summary>
-              <div class="log-specs">
-                <div>
-                  <b>COMPUTE</b>
-                  <p>EC2 instances.</p>
-                </div>
-                <div>
-                  <b>DATA</b>
-                  <p>RDS databases and S3 object storage.</p>
-                </div>
-                <div>
-                  <b>IDENTITY</b>
-                  <p>IAM access management.</p>
-                </div>
-                <div>
-                  <b>BOUNDARY</b>
-                  <p>
-                    Service categories only; account details and private
-                    topology are excluded.
-                  </p>
-                </div>
-              </div>
-              <div class="log-tools">
-                AWS <i>/</i> EC2 <i>/</i> RDS <i>/</i> S3 <i>/</i> IAM
-              </div>
-              </details>
-            </div>
-            <div class="log-diagram">
-              <span class="diagram-caption"
-                >SERVICE RESPONSIBILITIES / SANITIZED</span
-              >
-              <div class="aws-layers" role="group" aria-label="AWS service categories">
-                <div><b>COMPUTE</b><span>EC2</span></div>
-                <div><b>DATABASE</b><span>RDS</span></div>
-                <div><b>OBJECTS</b><span>S3</span></div>
-                <div><b>IDENTITY</b><span>IAM</span></div>
-              </div>
-              <small class="diagram-disclaimer"
-                >Service categories only; no account, region, identifier, or
-                network topology.</small
-              >
-            </div>
-          </article>
-
-          <article class="log-entry">
-            <div class="log-rail">
-              <span>LOG / 05</span><i></i><small>RECOVER</small>
-            </div>
-            <div class="log-main">
-              <p class="log-class">
-                RESILIENCE &amp; KNOWLEDGE <span>05—E</span>
-              </p>
-              <h3>Backup, Disaster Recovery &amp; Documentation</h3>
-              <p class="log-summary">
-                Bash scripts scheduled with Cron automate database backups to
-                Amazon S3. Recovery planning and documented procedures describe
-                the intended response without implying a tested restore.
-              </p>
-              <details class="log-details"><summary>View focus, role &amp; tools</summary>
-              <div class="log-specs">
-                <div>
-                  <b>BACKUP</b>
-                  <p>
-                    Bash scripts scheduled by Cron automate database backups to
-                    Amazon S3.
-                  </p>
-                </div>
-                <div>
-                  <b>RECOVERY</b>
-                  <p>
-                    Disaster recovery planning and documented recovery
-                    procedures guide the recovery approach.
-                  </p>
-                </div>
-                <div>
-                  <b>KNOWLEDGE</b>
-                  <p>
-                    Operational documentation to support repeatable procedures.
-                  </p>
-                </div>
-                <div>
-                  <b>BOUNDARY</b>
-                  <p>
-                    The diagram is a general recovery cycle, not a claim of a
-                    completed restore test.
-                  </p>
-                </div>
-              </div>
-              <div class="log-tools">
-                BASH <i>/</i> CRON <i>/</i> AMAZON S3 <i>/</i> RECOVERY PLANNING <i>/</i>
-                DOCUMENTATION
-              </div>
-              </details>
-            </div>
-            <div class="log-diagram">
-              <span class="diagram-caption">RECOVERY LOOP / GENERIC</span>
-              <ol
-                class="flow-sequence flow-sequence--compact"
-                aria-label="Generic recovery loop"
-              >
-                <li class="flow-node">PROTECT<small>BACK UP</small></li>
-                <li class="flow-node">RESTORE<small>RECOVER</small></li>
-                <li class="flow-node">VERIFY<small>CHECK</small></li>
-                <li class="flow-node">DOCUMENT<small>RECORD</small></li>
-              </ol>
-              <small class="diagram-disclaimer"
-                >Generic sequence; no recovery result is claimed.</small
-              >
-            </div>
-          </article>
-
-          <article class="log-entry">
-            <div class="log-rail">
-              <span>LOG / 06</span><i></i><small>FOUNDATION</small>
-            </div>
-            <div class="log-main">
-              <p class="log-class">DEVOPS FOUNDATIONS <span>06—F</span></p>
-              <h3>Establishing the Initial DevOps Function</h3>
-              <p class="log-summary">
-                As the company&#8217;s first DevOps Engineer, establishing a
-                foundation across infrastructure, delivery, security, and
-                production operations.
-              </p>
-              <details class="log-details"><summary>View focus, role &amp; tools</summary>
-              <div class="log-specs">
-                <div>
-                  <b>CONTEXT</b>
-                  <p>First dedicated DevOps role in the company.</p>
-                </div>
-                <div>
-                  <b>RESPONSIBILITY</b>
-                  <p>
-                    Established and handled DevOps responsibilities across
-                    operational areas.
-                  </p>
-                </div>
-                <div>
-                  <b>PRACTICE</b>
-                  <p>
-                    Automation, observability, access management, and technical
-                    documentation.
-                  </p>
-                </div>
-                <div>
-                  <b>APPROACH</b>
-                  <p>
-                    Build repeatable operating practices around real production
-                    needs.
-                  </p>
-                </div>
-              </div>
-              <div class="log-tools">
-                INFRASTRUCTURE <i>/</i> DELIVERY <i>/</i> OBSERVABILITY
-                <i>/</i> SECURITY <i>/</i> DOCUMENTATION
-              </div>
-              </details>
-            </div>
-            <div class="log-diagram">
-              <span class="diagram-caption">FOUNDATION AREAS / SANITIZED</span>
-              <div class="foundation-orbit" role="group" aria-label="DevOps focus areas">
-                <span class="orbit-center">DEVOPS</span
-                ><i class="orbit-line"></i
-                ><b class="orbit-node node-infra">INFRA</b
-                ><b class="orbit-node node-delivery">DELIVERY</b
-                ><b class="orbit-node node-secure">SECURITY</b
-                ><b class="orbit-node node-observe">OBSERVE</b
-                ><b class="orbit-node node-docs">DOCUMENT</b>
-              </div>
-              <small class="diagram-disclaimer"
-                >Focus areas only; no private systems or implementation topology
-                are shown.</small
-              >
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section
-        class="principles-section section-band"
-        id="principles"
-        aria-labelledby="principles-title"
-      >
-        <div class="section-marker">
-          <span>05</span><i></i><small>PRINCIPLES</small>
-        </div>
-        <div class="principles-body">
-          <div class="section-heading">
-            <div>
-              <p class="kicker">HOW I APPROACH THE WORK</p>
-              <h2 id="principles-title">
-                Build for the<br /><em>day after launch.</em>
-              </h2>
-            </div>
-            <p>
-              Operational reliability comes from deliberate decisions made
-              before, during, and after every release.
-            </p>
-          </div>
-          <ol class="principle-lines">
-            <li>
-              <span class="principle-number" aria-hidden="true">01</span>
-              <h3>Repeat the right things.</h3>
-              <p>
-                Automate recurring tasks and document the procedures operators
-                rely on.
-              </p>
-            </li>
-            <li>
-              <span class="principle-number" aria-hidden="true">02</span>
-              <h3>Plan the way back.</h3>
-              <p>
-                Keep rollback procedures, backups, and recovery paths part of
-                operational planning.
-              </p>
-            </li>
-            <li>
-              <span class="principle-number" aria-hidden="true">03</span>
-              <h3>Follow the evidence.</h3>
-              <p>
-                Use metrics, logs, and monitoring signals to investigate
-                behavior and troubleshoot production issues.
-              </p>
-            </li>
-            <li>
-              <span class="principle-number" aria-hidden="true">04</span>
-              <h3>Make access intentional.</h3>
-              <p>
-                Apply deliberate identity and permission controls, and manage
-                secrets with appropriate access boundaries.
-              </p>
-            </li>
+      <section class="principles section-wrap" id="principles" aria-labelledby="principles-title">
+        <div class="principles-main">
+          <div class="principles-heading"><p class="eyebrow">HOW I WORK</p><h2 id="principles-title">Reliable work is deliberate work.</h2><p>Principles that guide delivery, troubleshooting, and day-to-day collaboration.</p></div>
+          <ol class="principle-list">
+            <li><span>01</span><div><h3>Make repeat work repeatable.</h3><p>Automate recurring tasks and leave procedures clear for the next person.</p></div></li>
+            <li><span>02</span><div><h3>Keep a way back.</h3><p>Think through rollback and recovery while planning a change.</p></div></li>
+            <li><span>03</span><div><h3>Follow the evidence.</h3><p>Use logs, metrics, and observed behavior to guide troubleshooting.</p></div></li>
+            <li><span>04</span><div><h3>Treat access as part of the design.</h3><p>Work within clear permission boundaries and manage secrets deliberately.</p></div></li>
           </ol>
         </div>
       </section>
-
-      <footer class="contact-section" id="contact">
-        <div class="contact-top">
-          <div class="section-marker">
-            <span>06</span><i></i><small>CONTACT</small>
-          </div>
-          <div class="contact-body">
-            <div class="contact-copy">
-              <p class="kicker">NEXT / LET&rsquo;S TALK</p>
-              <h2>Make the important<br /><em>systems dependable.</em></h2>
-            </div>
-            <div class="contact-details">
-              <p class="contact-summary">
-                Open to DevOps Engineer, Platform Engineer, and SRE opportunities.
-              </p>
-              <nav class="contact-actions" aria-label="Contact links">
-                <a class="contact-email" href="mailto:denna.mandela13@gmail.com"
-                  ><span>denna.mandela13@gmail.com</span
-                  ><span class="ui-icon" aria-hidden="true"
-                    ><svg
-                      class="brand-glyph"
-                      viewBox="0 0 24 24"
-                      focusable="false"
-                    >
-                      <path d="M3.5 6.5h17v11h-17zM4 7l8 6 8-6" /></svg></span
-                ></a>
-                <a
-                  href="https://www.linkedin.com/in/dennamandela/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><span>CONNECT ON LINKEDIN</span
-                  ><span class="ui-icon" aria-hidden="true"
-                    ><svg
-                      class="brand-glyph brand-glyph--fill"
-                      viewBox="0 0 24 24"
-                      focusable="false"
-                    >
-                      <path
-                        d="M5.4 3.6a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2ZM3.7 9h3.4v11.3H3.7zM9.2 9h3.3v1.5h.1c.5-.9 1.6-1.8 3.3-1.8 3.5 0 4.1 2.3 4.1 5.3v6.3h-3.5v-5.6c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8v5.7H9.2z"
-                      /></svg></span
-                ></a>
-                <a
-                  href="https://github.com/dennamandela"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><span>GITHUB</span
-                  ><span class="ui-icon" aria-hidden="true"
-                    ><svg
-                      class="brand-glyph brand-glyph--fill"
-                      viewBox="0 0 24 24"
-                      focusable="false"
-                    >
-                      <path
-                        d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.75-.24.75-.53v-2.08c-3.07.67-3.72-1.3-3.72-1.3-.5-1.28-1.22-1.62-1.22-1.62-1-.69.08-.68.08-.68 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.58 1.2 3.21.92.1-.72.39-1.21.7-1.49-2.45-.28-5.03-1.22-5.03-5.45 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.92 0 0 .92-.3 3.03 1.13a10.55 10.55 0 0 1 5.52 0c2.1-1.42 3.03-1.13 3.03-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.75 1.13 2.95 0 4.24-2.58 5.17-5.04 5.44.4.35.75 1.02.75 2.06V22c0 .29.2.64.76.53A11.1 11.1 0 0 0 12 .9Z"
-                      /></svg></span
-                ></a>
-              </nav>
-            </div>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <a class="footer-brand" href="#home"><img src="assets/images/denna-mark.svg?v=20261019" alt="" width="28" height="28" /> <span>DENNA MANDELA</span></a
-          ><span>© <span id="year">2026</span> / DEVOPS ENGINEER</span
-          ><a href="#home"
-            ><span>RETURN TO TOP</span
-            ><span class="ui-icon" aria-hidden="true">↑</span></a
-          >
-        </div>
-      </footer>
     </main>
-    <script src="js/main.js" defer></script>
+
+    <footer class="contact section-wrap" id="contact" aria-labelledby="contact-title">
+      <div class="contact-main">
+        <div class="contact-copy"><p class="eyebrow">CONTACT / DENNA MANDELA</p><h2 id="contact-title">Good systems<br/><em>start with people.</em></h2></div>
+        <div class="contact-details"><p>DevOps Engineer by profession, building toward platform and reliability engineering.</p><a class="contact-email" href="mailto:denna.mandela13@gmail.com">denna.mandela13@gmail.com <span aria-hidden="true">&#8599;</span></a><nav class="contact-socials" aria-label="Professional links"><a href="https://www.linkedin.com/in/dennamandela/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a><a href="https://github.com/dennamandela" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&#8599;</span></a></nav></div>
+        <div class="footer-bottom"><a href="#home">DENNA MANDELA <span>↑</span></a><span>© <span id="year">2026</span> / DEVOPS ENGINEER</span><span>JAKARTA, INDONESIA</span></div>
+      </div>
+    </footer>
   </body>
 </html>

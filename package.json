@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "tailwindcss -i ./css/tailwind.css -o ./css/app.css --minify",
+    "prebuild": "node scripts/prepare-dist.mjs",
+    "build": "tailwindcss -i ./css/tailwind.css -o ./dist/css/app.css --minify",
+    "postbuild": "node scripts/copy-production-files.mjs",
     "watch:css": "tailwindcss -i ./css/tailwind.css -o ./css/app.css --watch"
   },
   "devDependencies": {

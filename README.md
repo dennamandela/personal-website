@@ -1,36 +1,42 @@
 ﻿# Denna Mandela — Portfolio
 
-A lightweight static portfolio built with HTML, Tailwind CSS v4, and a small optional JavaScript enhancement.
+A lightweight static portfolio built with semantic HTML, Tailwind CSS v4, and a small JavaScript enhancement.
 
-## Build styles
+## Production build
 
-Install the development dependencies and compile the production stylesheet:
+Install the development dependencies and build the production site:
 
 ```sh
 npm install
 npm run build
 ```
 
-The generated `css/app.css` file is used by the static site. During development, run `npm run watch:css` to rebuild it when the HTML or Tailwind source changes.
+`npm run build` creates a clean `dist/` directory, compiles the minified stylesheet there, and copies only the HTML, JavaScript, favicon, and social preview required by the site. The source tree, reports, and development files are not copied. During development, `npm run watch:css` still writes `css/app.css` for the source-tree preview.
 
 ## Local preview
 
-After building the stylesheet, start any static web server from this folder. For example, with Python installed:
+After building, serve the production output directory. For example, with Python installed:
 
 ```sh
-python -m http.server 8000
+python -m http.server 8000 --directory dist
 ```
 
-Then open <http://localhost:8000>. You can also open `index.html` directly; the site does not require JavaScript for navigation or content.
+Then open <http://localhost:8000>. The content remains available without JavaScript; the mobile menu, theme switch, and reading indicator use the small JavaScript enhancement.
 
 ## Deploy to Vercel
 
 1. Import this repository into Vercel, or install the Vercel CLI and run `vercel` from the project root.
-2. The repository's `vercel.json` runs `npm run build` and sets the static Output Directory to `.` (the project root), where `index.html`, generated `css/app.css`, JavaScript, and assets are available.
+2. The repository's `vercel.json` runs `npm run build` and sets the static Output Directory to `dist`.
 3. Deploy. The site uses relative asset paths and does not need a server runtime. Add a custom domain in Vercel project settings if desired.
 
 ## Content maintenance
 
-The current DevOps position is listed as starting on 26 October 2026 at PT Adi Data Informatika, on placement at PT Bank Negara Indonesia (Persero) Tbk. The prior PT CKL Indonesia Raya role ran from 29 April 2025 to 20 October 2026. Date subtraction gives 539 elapsed days for CKL and 1 day for the current placement as of 27 October 2026: 540 elapsed days total, with the five-day gap between roles excluded. The profile displays this as 1 year, 5 months, omitting the remaining days. That duration appears in three places in `index.html`: the meta description, hero profile panel, and Experience tenure stamp. Update all three together as time passes. Technologies listed for the PT Bank Negara Indonesia (Persero) Tbk environment describe that environment and do not claim implementation or ownership. Architecture diagrams are illustrative and call out their assumptions in the page.
+The current role is DevOps Engineer in a DEV environment on OpenShift, with Developer-level access. Keep descriptions scoped to deployment, troubleshooting, coordination, and process improvement. Do not imply infrastructure administration or production ownership. The career direction and lab section are learning goals, not professional experience.
+
+The application landscape supported from the DevOps side includes React, Java, and Spring Boot. The DEV toolchain includes GitLab, Jenkins, GitLab CI, SonarQube, OpenShift, Nginx, Harbor, and Nexus. Describe these as environment technologies and avoid implying equal depth or application-development responsibilities.
+
+The DevOps Toolkit is a workplace engineering initiative for the BNI DEV environment, not a personal project. Its GitLab API integration retrieves projects, pipelines, jobs, and job traces and has been tested successfully. Jenkins and Harbor are planned integrations and must remain labeled as planned until implemented. Do not publish internal source code, endpoints, project identifiers, credentials, or job trace contents.
+
+Selected Work contains this workplace initiative and sanitized examples from previous professional roles. Do not relabel them as personal projects. Only add personal projects when an implemented project and its evidence are available.
 
 Do not add internal application names, private domains, IP addresses, credentials, tokens, or confidential architecture to this public portfolio.

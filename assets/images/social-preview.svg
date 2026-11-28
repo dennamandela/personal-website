@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">Denna Mandela — DevOps Engineer</title>
+  <desc id="description">DevOps Engineer building reliable platforms for modern and AI-driven workloads.</desc>
+  <rect width="1200" height="630" fill="#101316"/>
+  <circle cx="1070" cy="150" r="225" fill="none" stroke="#72d6d4" stroke-opacity=".07"/>
+  <circle cx="1070" cy="150" r="194" fill="none" stroke="#72d6d4" stroke-opacity=".05"/>
+  <path d="M72 78h48v4H72zm0 13h28v4H72z" fill="#72d6d4"/>
+  <text x="72" y="158" fill="#aab4b5" font-family="Segoe UI,Arial,sans-serif" font-size="18" letter-spacing="4">DENNA MANDELA  /  JAKARTA, INDONESIA</text>
+  <text x="72" y="275" fill="#f1f4f3" font-family="Segoe UI,Arial,sans-serif" font-size="68" font-weight="500" letter-spacing="-3">Building reliable</text>
+  <text x="72" y="360" fill="#72d6d4" font-family="Segoe UI,Arial,sans-serif" font-size="68" font-weight="500" letter-spacing="-3">platforms</text>
+  <text x="72" y="431" fill="#f1f4f3" font-family="Segoe UI,Arial,sans-serif" font-size="34" font-weight="400" letter-spacing="-1">for modern and AI-driven workloads.</text>
+  <path d="M72 516h1056" stroke="#333c40" stroke-width="2"/>
+  <text x="72" y="558" fill="#72d6d4" font-family="Consolas,monospace" font-size="13" letter-spacing="2">CURRENT ROLE</text>
+  <text x="260" y="558" fill="#f1f4f3" font-family="Consolas,monospace" font-size="15" letter-spacing="2">DEVOPS ENGINEER</text>
+  <text x="72" y="592" fill="#aab4b5" font-family="Consolas,monospace" font-size="11" letter-spacing="1.2">DEVELOPING TOWARD  /  PLATFORM ENGINEERING  /  RELIABILITY  /  AI INFRASTRUCTURE</text>
+</svg>
