@@ -55,7 +55,7 @@ if (navToggle && siteNav) {
   });
 
   window.addEventListener('resize', () => {
-    if (window.matchMedia('(min-width: 761px)').matches) closeNavigation();
+    if (window.matchMedia('(min-width: 801px)').matches) closeNavigation();
   });
 }
 
