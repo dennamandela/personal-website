@@ -11,7 +11,7 @@ npm install
 npm run build
 ```
 
-`npm run build` creates a clean `dist/` directory, compiles the minified shared stylesheet there, and copies the allowlisted HTML pages, the case study's standalone stylesheet, JavaScript, favicon, and social preview. The source tree, reports, and development files are not copied. During development, `npm run watch:css` still writes `css/app.css` for the source-tree preview.
+`npm run build` creates a clean `dist/` directory, compiles the minified shared stylesheet there, and copies the allowlisted HTML pages, case study stylesheet, JavaScript, brand mark, favicon, and social preview. The source tree, reports, and development files are not copied. During development, `npm run watch:css` still writes `css/app.css` for the source-tree preview.
 
 ## Local preview
 
