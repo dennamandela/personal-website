@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 250" role="img" aria-labelledby="title desc">
+  <title id="title">Multi-architecture Docker build</title><desc id="desc">Jenkins build environment invokes Docker Buildx to build Linux AMD64 and ARM64 image variants and publish them to a container registry.</desc>
+  <style>text{font:14px system-ui,sans-serif;fill:#f1f4f1}.muted{fill:#aab5b3;font-size:12px}.node{fill:#171c20;stroke:#46514f;stroke-width:1.5}.accent{stroke:#72d6d4}.line{fill:none;stroke:#72d6d4;stroke-width:2}.tag{fill:#72d6d4;font:10px ui-monospace,monospace;letter-spacing:1px}</style>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#72d6d4"/></marker></defs><text x="20" y="25" class="tag">ONE WORKFLOW · MULTIPLE TARGET PLATFORMS</text>
+  <rect class="node accent" x="20" y="88" width="150" height="76" rx="4"/><text x="95" y="120" text-anchor="middle">Jenkins</text><text x="95" y="142" text-anchor="middle" class="muted">build environment</text>
+  <rect class="node" x="230" y="88" width="150" height="76" rx="4"/><text x="305" y="120" text-anchor="middle">Docker Buildx</text><text x="305" y="142" text-anchor="middle" class="muted">platform build</text>
+  <rect class="node" x="450" y="47" width="150" height="62" rx="4"/><text x="525" y="74" text-anchor="middle">Linux AMD64</text><text x="525" y="94" text-anchor="middle" class="muted">linux/amd64</text>
+  <rect class="node" x="450" y="143" width="150" height="62" rx="4"/><text x="525" y="170" text-anchor="middle">Linux ARM64</text><text x="525" y="190" text-anchor="middle" class="muted">linux/arm64</text>
+  <rect class="node accent" x="660" y="88" width="120" height="76" rx="4"/><text x="720" y="120" text-anchor="middle">Container</text><text x="720" y="142" text-anchor="middle" class="muted">registry</text>
+  <path class="line" marker-end="url(#a)" d="M170 126h55M380 112l64-34M380 140l64 34M600 78l55 35M600 174l55-35"/>
+</svg>

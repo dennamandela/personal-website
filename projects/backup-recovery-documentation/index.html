@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#101316" />
+    <meta name="description" content="A backup, recovery, and operational documentation case study covering Amazon RDS, Amazon S3, backup verification, and recovery planning." />
+    <link rel="canonical" href="https://dennamandela.vercel.app/projects/backup-recovery-documentation/" />
+    <meta property="og:title" content="Backup, Recovery &amp; Operational Documentation — Engineering Case Study" />
+    <meta property="og:description" content="Repeatable backup operations, verification, storage considerations, and recovery documentation." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://dennamandela.vercel.app/projects/backup-recovery-documentation/" />
+    <meta property="og:site_name" content="Denna Mandela" />
+    <meta name="twitter:card" content="summary" />
+    <title>Backup, Recovery &amp; Operational Documentation — Engineering Case Study | Denna Mandela</title>
+    <script>
+      (() => { let theme; try { theme = localStorage.getItem("portfolio-theme"); } catch {} if (theme !== "light" && theme !== "dark") theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; document.documentElement.dataset.theme = theme; })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg" />
+    <link rel="stylesheet" href="../../css/app.css" />
+    <link rel="stylesheet" href="../../css/case-study.css" />
+    <script src="../../js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Denna Mandela, portfolio home"><span class="brand-mark" aria-hidden="true"><svg class="brand-logo" viewBox="0 0 64 64" focusable="false"><rect x="2" y="2" width="60" height="60" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M27 17H20V47H27C35 47 39 41 39 32S35 17 27 17Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M39 47V17L46 29L53 17V47" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg></span><span class="brand-caption">DENNA MANDELA<span> / DEVOPS ENGINEER</span></span></a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-label">Menu</span><span class="nav-toggle-icon" aria-hidden="true"><i></i><i></i></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation"><a href="/#experience">Experience</a><a href="/#work">Selected work</a><a href="/#labs">Labs &amp; direction</a><a href="/#contact">Contact</a></nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode"><svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/></svg></button>
+      <div class="scroll-progress" aria-hidden="true"><span></span></div>
+    </header>
+
+    <main id="main-content" class="case-study section-wrap">
+      <nav class="case-study-breadcrumb" aria-label="Breadcrumb"><a href="/">Portfolio</a><span aria-hidden="true">/</span><a href="/#work">Selected work</a><span aria-hidden="true">/</span><span aria-current="page">Backup, Recovery & Documentation</span></nav>
+
+      <header class="case-study-hero">
+        <p class="eyebrow"><span class="eyebrow-mark"></span> ENGINEERING CASE STUDY <span class="eyebrow-separator">/</span> PREVIOUS PROFESSIONAL EXPERIENCE</p>
+        <h1>Backup, Recovery &amp; <em>Operational Documentation</em></h1>
+        <p class="case-study-lede">I worked on database backup operations involving Amazon RDS and Amazon S3, backup verification, and operational documentation to make recurring checks and recovery planning more consistent.</p>
+        <div class="case-study-meta" aria-label="Project details"><span>AMAZON RDS</span><span>AMAZON S3</span><span>BACKUP VERIFICATION</span><span>RECOVERY PROCEDURES</span></div>
+      </header>
+
+      <details class="case-study-toc"><summary>On this page <span>12 sections</span></summary><nav class="case-study-nav" aria-label="Case study sections"><a href="#overview">Overview</a><a href="#contribution">My contribution</a><a href="#architecture">Architecture</a><a href="#operations">Backup operations</a><a href="#storage">Storage &amp; retention</a><a href="#verification">Verification</a><a href="#recovery">Operational workflow</a><a href="#documentation">Documentation</a><a href="#challenges">Engineering challenges</a><a href="#outcomes">Outcomes</a><a href="#technology">Technology stack</a><a href="#disclosure">Disclosure</a></nav></details>
+
+      <section class="case-study-section" id="overview" aria-labelledby="overview-title"><h2 id="overview-title">01 / Overview</h2><div class="case-study-content">
+        <p>I contributed to backup operations and operational documentation for production infrastructure. The work involved Amazon RDS database backup operations and Amazon S3 as a backup storage component, together with verification procedures and recovery planning.</p>
+        <p>The available source does not identify the exact RDS backup mechanism, artifact type, trigger, or S3 transfer method. This page keeps those details open instead of conflating RDS snapshots with database exports stored in S3.</p>
+        <dl class="case-study-grid"><div><dt>ROLE</dt><dd>DevOps Engineer; supported repeatable backup and operational documentation practices.</dd></div><div><dt>DATABASE CONTEXT</dt><dd>Amazon RDS managed relational database service.</dd></div><div><dt>STORAGE CONTEXT</dt><dd>Amazon S3 was involved as backup storage.</dd></div><div><dt>STATUS BOUNDARY</dt><dd>Backup verification and recovery planning are distinct from a proven restore.</dd></div></dl>
+      </div></section>
+
+      <section class="case-study-section" id="contribution" aria-labelledby="contribution-title"><h2 id="contribution-title">02 / My contribution</h2><div class="case-study-content">
+        <p>I contributed to repeatable backup operations and operational readiness, including RDS and S3 backup handling, verification procedures, retention considerations, and documentation for recurring checks and recovery planning.</p>
+        <p>The source material does not establish ownership of a particular AWS-managed backup mechanism, automation trigger, or restore outcome, so I keep those boundaries explicit.</p>
+      </div></section>
+
+      <section class="case-study-section" id="architecture" aria-labelledby="architecture-title"><h2 id="architecture-title">03 / Backup architecture</h2><div class="case-study-content">
+        <p>The documented context connects RDS backup operations with S3 storage. The relationship between them depends on the actual backup mechanism and artifact type; the available material does not establish whether it was a native RDS backup, manual snapshot, database export, script, or another process.</p>
+        <figure class="technical-figure technical-figure--scroll" tabindex="0" aria-labelledby="architecture-caption"><img class="technical-diagram technical-diagram--wide" src="../../assets/images/p3-backup-architecture.svg" alt="Conceptual relationship between Amazon RDS, a mechanism-dependent backup operation and artifact or record, and Amazon S3 storage. Dashed links indicate unverified mechanism details." width="940" height="300" loading="lazy"/><figcaption id="architecture-caption">Conceptual architecture only. Dashed connections mark details that require confirmation from the implementation. This is not an AWS console screenshot or evidence of a specific backup mechanism.</figcaption></figure>
+      </div></section>
+
+      <section class="case-study-section" id="operations" aria-labelledby="operations-title"><h2 id="operations-title">04 / Implementation: backup operations</h2><div class="case-study-content">
+        <p>The backup workflow involved RDS and S3. Operational documentation should identify the covered database scope, the mechanism that creates the backup, its trigger, the expected backup record or artifact, and how failures are surfaced.</p>
+        <p>Those implementation details were not supplied for publication. I do not describe the workflow as automated or assign it a schedule, and I do not label an RDS snapshot as an S3 backup file.</p>
+        <dl class="case-study-grid"><div><dt>MECHANISM</dt><dd>Not specified in the source; distinguish automated backups, snapshots, exports, and scripts.</dd></div><div><dt>TRIGGER</dt><dd>Not specified; do not infer a schedule or manual/automated trigger.</dd></div><div><dt>ARTIFACT</dt><dd>Exact representation and transfer path are not specified.</dd></div><div><dt>FAILURE SIGNAL</dt><dd>Detection and reporting behavior must be confirmed from the actual process.</dd></div></dl>
+      </div></section>
+
+      <section class="case-study-section" id="storage" aria-labelledby="storage-title"><h2 id="storage-title">05 / Storage &amp; retention</h2><div class="case-study-content">
+        <p>Amazon S3 was part of the backup storage context. Retention and lifecycle management were operational considerations, but no verified retention period, S3 lifecycle rule, storage-class transition, or expiry behavior was supplied.</p>
+        <figure class="technical-figure technical-figure--scroll" tabindex="0" aria-labelledby="storage-caption"><img class="technical-diagram technical-diagram--wide" src="../../assets/images/p3-storage-flow.svg" alt="Conceptual flow from a mechanism-dependent backup artifact to Amazon S3 and then to retention and lifecycle policy considerations, with no schedule or retention values asserted." width="900" height="280" loading="lazy"/><figcaption id="storage-caption">Conceptual storage flow. The artifact relationship is mechanism-dependent. No frequency, retention duration, lifecycle configuration, or storage class is represented as implemented.</figcaption></figure>
+        <p class="case-study-note">Database backup retention and application log retention are separate policies and should not be conflated.</p>
+      </div></section>
+
+      <section class="case-study-section" id="verification" aria-labelledby="verification-title"><h2 id="verification-title">06 / Backup verification</h2><div class="case-study-content">
+        <p>Backup verification checks whether the expected operation produced an identifiable backup record or artifact. Depending on the confirmed mechanism, a verification procedure may inspect operation status, RDS metadata, expected S3 object presence, and relevant metadata such as timestamp or size.</p>
+        <figure class="technical-figure technical-figure--scroll" tabindex="0" aria-labelledby="verification-caption"><img class="technical-diagram technical-diagram--wide" src="../../assets/images/p3-backup-verification.svg" alt="Conceptual verification flow checks an expected backup operation, record, or object; records a found result or investigates a missing item, while noting that restore usability requires a separate test." width="940" height="300" loading="lazy"/><figcaption id="verification-caption">Sanitized verification outline, not a claim that every listed check was performed or automated. The applicable checks depend on the verified RDS/S3 mechanism.</figcaption></figure>
+        <p class="case-study-note"><strong>Verification is not restore validation.</strong> A backup record or object being present does not prove a database can be restored or that an application can use it.</p>
+      </div></section>
+
+      <section class="case-study-section" id="recovery" aria-labelledby="recovery-title"><h2 id="recovery-title">07 / Operational workflow: recovery procedures</h2><div class="case-study-content">
+        <p>Recovery documentation should set out the system in scope, authorization and approvals, applicable recovery mechanism, target environment, post-recovery checks, and incident records. The exact recovery steps depend on the database and backup method.</p>
+        <figure class="technical-figure technical-figure--scroll" tabindex="0" aria-labelledby="recovery-caption"><img class="technical-diagram technical-diagram--wide" src="../../assets/images/p3-recovery-procedure.svg" alt="Conceptual recovery procedure: define scope, confirm authority, identify the mechanism and candidate backup, select an approved recovery target, perform post-recovery checks, and document the outcome." width="960" height="340" loading="lazy"/><figcaption id="recovery-caption">Conceptual procedure outline for operational readiness. It does not document a confidential runbook or show a completed recovery exercise.</figcaption></figure>
+        <p class="case-study-note">No successful production restore-test outcome is claimed. Restore testing is a separate activity that should record its date, scope, target, validation criteria, result, and limitations.</p>
+      </div></section>
+
+      <section class="case-study-section" id="documentation" aria-labelledby="documentation-title"><h2 id="documentation-title">08 / Operational documentation</h2><div class="case-study-content">
+        <p>I worked on documentation for recurring backup checks and recovery planning. A useful operational procedure makes its scope, prerequisites, expected results, and escalation conditions clear without exposing internal runbooks or credentials.</p>
+        <dl class="case-study-grid"><div><dt>BACKUP OPERATION</dt><dd>Scope, confirmed mechanism, trigger, destination, artifact, retention expectation, and owner.</dd></div><div><dt>VERIFICATION</dt><dd>Where to check status, how to identify the expected backup, and how to record findings.</dd></div><div><dt>FAILURE RESPONSE</dt><dd>What to investigate when an expected backup is missing or incomplete.</dd></div><div><dt>RECOVERY READINESS</dt><dd>Authority, target, approvals, post-recovery checks, and incident documentation.</dd></div></dl>
+        <p class="case-study-note">This is a generic documentation structure, not a published internal runbook or evidence of specific schedules and controls.</p>
+      </div></section>
+
+      <section class="case-study-section" id="challenges" aria-labelledby="challenges-title"><h2 id="challenges-title">09 / Engineering challenges</h2><div class="case-study-content">
+        <ol class="decision-list"><li><strong>Name the backup mechanism precisely</strong><span>RDS automated backups, manual snapshots, and database exports to S3 differ in artifact and recovery behavior.</span></li><li><strong>Make completion observable</strong><span>Document which status or expected artifact an operator checks and how an exception is recorded.</span></li><li><strong>Keep retention policies distinct</strong><span>Database backup retention should not be inferred from a separate log-retention policy.</span></li><li><strong>Treat restore testing as separate work</strong><span>Documenting recovery steps or verifying backup presence does not demonstrate a successful restore.</span></li></ol>
+        <p class="case-study-note">These are engineering considerations supported by the source material, not reports of specific incidents or test results.</p>
+      </div></section>
+
+      <section class="case-study-section" id="outcomes" aria-labelledby="outcomes-title"><h2 id="outcomes-title">10 / Outcomes</h2><div class="case-study-content">
+        <p>The work supported more repeatable backup operations and operational readiness through:</p>
+        <ul class="case-study-list"><li>Database backup operations involving Amazon RDS.</li><li>Amazon S3 as a backup storage component.</li><li>Backup verification activities or procedures.</li><li>Retention and lifecycle considerations.</li><li>Operational documentation for recurring checks and recovery planning.</li></ul>
+        <p class="case-study-note">No backup reliability percentage, recovery time, RPO/RTO, data-integrity result, or successful restore-test outcome was provided or is claimed.</p>
+      </div></section>
+
+      <section class="case-study-section" id="technology" aria-labelledby="technology-title"><h2 id="technology-title">11 / Technology stack</h2><div class="case-study-content">
+        <dl class="case-study-grid"><div><dt>DATABASE</dt><dd>Amazon RDS managed relational database service</dd></div><div><dt>STORAGE</dt><dd>Amazon S3 backup storage context</dd></div><div><dt>OPERATIONS</dt><dd>Backup verification and recovery procedures; exact AWS mechanism not specified</dd></div></dl>
+      </div></section>
+
+      <section class="case-study-section" id="disclosure" aria-labelledby="disclosure-title"><h2 id="disclosure-title">12 / Confidentiality &amp; evidence</h2><div class="case-study-content">
+        <p>This case study describes previous professional experience using generic RDS and S3 labels. Database identifiers, bucket names, AWS accounts, object paths, endpoints, credentials, production data, and internal recovery contacts are omitted.</p>
+        <p>The diagrams are conceptual illustrations, not AWS screenshots or proof of a particular implementation. No sanitized backup metadata, object listing, retention policy, internal runbook, or restore-test report was supplied, so none is presented as evidence.</p>
+        <a class="case-study-back" href="/#work"><span aria-hidden="true">←</span> Back to portfolio work</a>
+      </div></section>
+      <nav class="case-study-pagination" aria-label="Previous and next case studies"><a class="case-study-page-link" href="/projects/monitoring-observability/"><span class="case-study-page-direction">PREVIOUS</span><span class="case-study-page-title">Monitoring & Observability</span></a><a class="case-study-page-link" href="/#work"><span class="case-study-page-direction">BACK TO PORTFOLIO</span><span class="case-study-page-title">Portfolio home</span></a></nav>
+    </main>
+    <footer class="section-wrap case-study-footer"><div class="footer-bottom"><span>DENNA MANDELA</span><span>BACKUP &amp; RECOVERY / CASE STUDY</span><a href="/">Portfolio home <span aria-hidden="true">↗</span></a></div></footer>
+  </body>
+</html>

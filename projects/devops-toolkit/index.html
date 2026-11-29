@@ -55,6 +55,8 @@
     </header>
 
     <main id="main-content" class="case-study section-wrap">
+      <nav class="case-study-breadcrumb" aria-label="Breadcrumb"><a href="/">Portfolio</a><span aria-hidden="true">/</span><a href="/#work">Selected work</a><span aria-hidden="true">/</span><span aria-current="page">DevOps Toolkit</span></nav>
+
       <header class="case-study-hero">
         <p class="eyebrow"><span class="eyebrow-mark"></span> ENGINEERING CASE STUDY <span class="eyebrow-separator">/</span> INTERNAL DEVELOPER TOOLING</p>
         <h1>DevOps <em>Toolkit</em></h1>
@@ -65,9 +67,9 @@
       </header>
 
       <details class="case-study-toc">
-        <summary>On this page <span>12 sections</span></summary>
+        <summary>On this page <span>14 sections</span></summary>
         <nav class="case-study-nav" aria-label="Case study sections">
-          <a href="#overview">Overview</a><a href="#problem">Problem</a><a href="#objectives">Scope</a><a href="#architecture">Architecture</a><a href="#workflow">Workflow</a><a href="#implementation">Implementation</a><a href="#decisions">Decisions</a><a href="#security">Security</a><a href="#verification">Verification</a><a href="#limitations">Limits</a><a href="#roadmap">Roadmap</a><a href="#conclusion">Conclusion</a>
+          <a href="#overview">Overview</a><a href="#contribution">My contribution</a><a href="#problem">Problem</a><a href="#objectives">Scope</a><a href="#architecture">Architecture</a><a href="#workflow">Operational workflow</a><a href="#implementation">Implementation</a><a href="#decisions">Challenges &amp; trade-offs</a><a href="#security">Security</a><a href="#verification">Verification</a><a href="#limitations">Limits</a><a href="#roadmap">Roadmap</a><a href="#outcomes">Outcomes</a><a href="#technology">Technology stack</a>
         </nav>
       </details>
 
@@ -79,8 +81,16 @@
         </div>
       </section>
 
+      <section class="case-study-section" id="contribution" aria-labelledby="contribution-title">
+        <h2 id="contribution-title">02 / My contribution</h2>
+        <div class="case-study-content">
+          <p>I am building a read-only operations toolkit around a reusable Python core and platform-specific clients. GitLab is the implemented integration; security and reliability hardening remains in progress.</p>
+          <ul class="case-study-list"><li>Implemented project, pipeline, job, and selected trace retrieval.</li><li>Built shared configuration, HTTP handling, error mapping, pagination, and initial trace redaction.</li><li>Kept Jenkins, Harbor, and OpenShift integrations explicitly planned.</li></ul>
+        </div>
+      </section>
+
       <section class="case-study-section" id="problem" aria-labelledby="problem-title">
-        <h2 id="problem-title">02 / Problem</h2>
+        <h2 id="problem-title">03 / Problem</h2>
         <div class="case-study-content">
           <p>Investigating a DEV issue can involve identifying a project, checking pipeline history, locating a failed job, and reviewing its execution trace. When that information sits behind separate interfaces, engineers must navigate between them and correlate results manually.</p>
           <p>The engineering challenge was to provide a reusable way to gather this information while respecting existing access limits and avoiding operations that change the environment.</p>
@@ -88,7 +98,7 @@
       </section>
 
       <section class="case-study-section" id="objectives" aria-labelledby="objectives-title">
-        <h2 id="objectives-title">03 / Objectives &amp; scope</h2>
+        <h2 id="objectives-title">04 / Objectives &amp; scope</h2>
         <div class="case-study-content">
           <dl class="case-study-grid">
             <div><dt>CENTRALIZATION</dt><dd>Consistent access to operational data retrieval.</dd></div>
@@ -103,26 +113,18 @@
       </section>
 
       <section class="case-study-section" id="architecture" aria-labelledby="architecture-title">
-        <h2 id="architecture-title">04 / System architecture</h2>
+        <h2 id="architecture-title">05 / System architecture</h2>
         <div class="case-study-content">
           <p>The shared core owns configuration, HTTP transport, exception handling, and redaction. Platform clients sit in an integration layer; the GitLab client is the implemented integration. Other platform clients remain planned.</p>
-          <figure class="technical-figure" aria-labelledby="architecture-caption">
-            <div class="architecture-map" role="group" aria-label="System architecture diagram">
-              <div class="diagram-group"><h3>OPERATOR</h3><div class="diagram-node diagram-node--accent">DevOps engineer<small>Read-only investigation</small></div></div>
-              <div class="diagram-link" aria-hidden="true"><svg viewBox="0 0 34 24"><path d="M1 12h29m-7-7 7 7-7 7"/></svg></div>
-              <div class="diagram-group"><h3>DEVOPS TOOLKIT</h3><div class="diagram-node">Toolkit entry point</div><div class="architecture-stack">
-                <div class="diagram-node">Configuration</div><div class="diagram-node">HTTP client</div><div class="diagram-node">Exceptions</div><div class="diagram-node">Log redactor</div>
-              </div><div class="diagram-node diagram-node--accent">GitLab client <small>Implemented</small></div><div class="diagram-node diagram-node--planned">Jenkins · Harbor · OpenShift <small>Planned integrations</small></div></div>
-              <div class="diagram-link" aria-hidden="true"><svg viewBox="0 0 34 24"><path d="M1 12h29m-7-7 7 7-7 7"/></svg></div>
-              <div class="diagram-group"><h3>EXTERNAL / VERIFICATION</h3><div class="diagram-node diagram-node--accent">GitLab REST API</div><div class="diagram-node">Automated tests<small>Core and GitLab units</small></div></div>
-            </div>
-            <figcaption id="architecture-caption">Solid emphasis indicates the documented implemented GitLab path. Dashed styling marks future integrations. The diagram omits deployment details and internal environment identifiers.</figcaption>
+          <figure class="technical-figure technical-figure--scroll" tabindex="0" aria-labelledby="architecture-caption">
+            <img class="technical-diagram technical-diagram--wide" src="../../assets/images/devops-toolkit-architecture.svg" alt="Conceptual DevOps Toolkit architecture: an operator uses shared configuration, HTTP, error-handling, and redaction components; the implemented GitLab client accesses the GitLab REST API, while Jenkins, Harbor, and OpenShift remain planned." width="1080" height="310" loading="lazy" />
+            <figcaption id="architecture-caption">Architecture illustration based on the documented implementation. GitLab is implemented; dashed styling marks planned integrations. This is not a production screenshot and omits internal identifiers.</figcaption>
           </figure>
         </div>
       </section>
 
       <section class="case-study-section" id="workflow" aria-labelledby="workflow-title">
-        <h2 id="workflow-title">05 / Operational workflow</h2>
+        <h2 id="workflow-title">06 / Operational workflow</h2>
         <div class="case-study-content">
           <p>The documented investigation path loads runtime settings, validates GitLab configuration, checks API connectivity, and retrieves the project, pipeline history, jobs, and selected job trace. The trace is passed through the redaction layer before results are returned.</p>
           <figure class="technical-figure" aria-labelledby="workflow-caption">
@@ -144,7 +146,7 @@
       </section>
 
       <section class="case-study-section" id="implementation" aria-labelledby="implementation-title">
-        <h2 id="implementation-title">06 / Implementation</h2>
+        <h2 id="implementation-title">07 / Implementation</h2>
         <div class="case-study-content">
           <h3>Configuration and transport</h3>
           <p>A dedicated settings component reads GitLab URL and token alongside timeout, retry, and TLS verification settings. Environment variables take precedence over `.env` values. The settings validate URL format, timeout, retry count, and TLS configuration.</p>
@@ -156,7 +158,7 @@
       </section>
 
       <section class="case-study-section" id="decisions" aria-labelledby="decisions-title">
-        <h2 id="decisions-title">07 / Decisions &amp; trade-offs</h2>
+        <h2 id="decisions-title">08 / Engineering challenges &amp; trade-offs</h2>
         <div class="case-study-content">
           <ol class="decision-list">
             <li><strong>Read-only by default</strong><span>Limits operational risk and aligns with the stated access boundary; the toolkit cannot perform the wider deployment or resource-management actions.</span></li>
@@ -170,7 +172,7 @@
       </section>
 
       <section class="case-study-section" id="security" aria-labelledby="security-title">
-        <h2 id="security-title">08 / Security</h2>
+        <h2 id="security-title">09 / Security</h2>
         <div class="case-study-content">
           <p>The documented approach is least privilege, source-external credentials, and read-oriented API access. The current integration does not introduce write operations. Initial redaction patterns cover password-like and token-like values, API keys and secrets, authorization headers, Bearer and Basic credentials, and PEM private-key blocks.</p>
           <p>Redaction is a defense in depth measure. Regex-based detection cannot guarantee that every secret format will be caught; it does not replace platform-side masking, access controls, secure credential management, or careful treatment of logs.</p>
@@ -180,7 +182,7 @@
       </section>
 
       <section class="case-study-section" id="verification" aria-labelledby="verification-title">
-        <h2 id="verification-title">09 / Testing &amp; evidence</h2>
+        <h2 id="verification-title">10 / Testing &amp; evidence</h2>
         <div class="case-study-content">
           <span class="evidence-label">DOCUMENTED TEST STRATEGY</span>
           <p>The documentation describes mocked unit testing for HTTP behavior, GitLab client behavior, and log redaction. Coverage areas include status mapping, timeout and connection errors, retry configuration, pagination boundaries, project path encoding, retrieval methods, context management, and redaction patterns.</p>
@@ -190,14 +192,14 @@
       </section>
 
       <section class="case-study-section" id="limitations" aria-labelledby="limitations-title">
-        <h2 id="limitations-title">10 / Limitations</h2>
+        <h2 id="limitations-title">11 / Limitations</h2>
         <div class="case-study-content"><ul class="case-study-list">
           <li>GitLab is the only implemented platform integration.</li><li>The current interface is client-based; a complete CLI experience is future work.</li><li>Pattern-based redaction cannot guarantee detection of every secret format.</li><li>Centralized monitoring and telemetry have not been implemented.</li><li>Formal multi-user deployment and shared credential lifecycle are not established.</li><li>Live integration checks depend on external service availability and valid credentials.</li><li>The project remains an initial prototype, not a production service.</li>
         </ul></div>
       </section>
 
       <section class="case-study-section" id="roadmap" aria-labelledby="roadmap-title">
-        <h2 id="roadmap-title">11 / Roadmap</h2>
+        <h2 id="roadmap-title">12 / Roadmap</h2>
         <div class="case-study-content">
           <dl class="case-study-grid">
             <div><dt>IN PROGRESS · HARDENING</dt><dd>Expand redaction and test cases, review configuration validation and dependencies, add structured logging, and improve documentation.</dd></div>
@@ -209,8 +211,8 @@
         </div>
       </section>
 
-      <section class="case-study-section" id="conclusion" aria-labelledby="conclusion-title">
-        <h2 id="conclusion-title">12 / Conclusion</h2>
+      <section class="case-study-section" id="outcomes" aria-labelledby="outcomes-title">
+        <h2 id="outcomes-title">13 / Outcomes</h2>
         <div class="case-study-content">
           <p>DevOps Toolkit takes an incremental approach to internal operational tooling: start with a focused read-only GitLab integration and build reusable foundations before adding platforms or broader access.</p>
           <p>The documented implementation establishes project, pipeline, and job retrieval, pagination, shared HTTP handling, and initial trace sanitization. The next step is to strengthen security and reliability before expanding integration scope. Quantitative time savings have not been measured.</p>
@@ -218,7 +220,15 @@
           <a class="case-study-back" href="/#work"><span aria-hidden="true">←</span> Back to portfolio work</a>
         </div>
       </section>
+
+      <section class="case-study-section" id="technology" aria-labelledby="technology-title">
+        <h2 id="technology-title">14 / Technology stack</h2>
+        <div class="case-study-content">
+          <dl class="case-study-grid"><div><dt>LANGUAGE</dt><dd>Python</dd></div><div><dt>IMPLEMENTED PLATFORM</dt><dd>GitLab REST API</dd></div><div><dt>HTTP</dt><dd>Requests and urllib3 retry support</dd></div><div><dt>QUALITY</dt><dd>Mocked unit tests and a separate live integration check, as documented</dd></div></dl>
+        </div>
+      </section>
+      <nav class="case-study-pagination" aria-label="Previous and next case studies"><a class="case-study-page-link" href="/#work"><span class="case-study-page-direction">PREVIOUS</span><span class="case-study-page-title">Portfolio home</span></a><a class="case-study-page-link" href="/projects/cicd-release-engineering/"><span class="case-study-page-direction">NEXT CASE STUDY</span><span class="case-study-page-title">CI/CD & Release Engineering</span></a></nav>
     </main>
-    <footer class="section-wrap"><div class="footer-bottom"><span>DENNA MANDELA</span><span>DEVOPS TOOLKIT / ENGINEERING CASE STUDY</span><a href="/">Portfolio home <span aria-hidden="true">↗</span></a></div></footer>
+    <footer class="section-wrap case-study-footer"><div class="footer-bottom"><span>DENNA MANDELA</span><span>DEVOPS TOOLKIT / ENGINEERING CASE STUDY</span><a href="/">Portfolio home <span aria-hidden="true">↗</span></a></div></footer>
   </body>
 </html>

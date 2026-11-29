@@ -3,6 +3,9 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/projects/devops-toolkit", "destination": "/projects/devops-toolkit/index.html" }
+    { "source": "/projects/devops-toolkit", "destination": "/projects/devops-toolkit/index.html" },
+    { "source": "/projects/cicd-release-engineering", "destination": "/projects/cicd-release-engineering/index.html" },
+    { "source": "/projects/monitoring-observability", "destination": "/projects/monitoring-observability/index.html" },
+    { "source": "/projects/backup-recovery-documentation", "destination": "/projects/backup-recovery-documentation/index.html" }
   ]
 }

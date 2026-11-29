@@ -1,0 +1,10 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" role="img" aria-labelledby="title desc">
+  <title id="title">Promtail to Grafana Alloy log collection migration</title><desc id="desc">Existing Promtail collection configuration is adapted to Grafana Alloy's component-based configuration model. Selected sources are checked to confirm log streams continue to arrive in Loki. No zero-downtime or lossless migration claim is made.</desc>
+  <style>text{font:14px system-ui,sans-serif;fill:#f1f4f1}.muted{fill:#aab5b3;font-size:11px}.node{fill:#171c20;stroke:#46514f;stroke-width:1.5}.accent{stroke:#72d6d4}.line{fill:none;stroke:#72d6d4;stroke-width:2}.dash{fill:none;stroke:#aab5b3;stroke-width:1.5;stroke-dasharray:5 5}.tag{fill:#72d6d4;font:10px ui-monospace,monospace;letter-spacing:1px}</style>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#72d6d4"/></marker></defs><text x="20" y="26" class="tag">CONCEPTUAL CONFIGURATION MIGRATION</text>
+  <g text-anchor="middle"><rect class="node" x="20" y="74" width="188" height="92" rx="4"/><text x="114" y="108">Promtail</text><text x="114" y="132" class="muted">existing log collection</text><text x="114" y="151" class="muted">sources / settings</text>
+  <rect class="node accent" x="300" y="62" width="292" height="116" rx="4"/><text x="446" y="98">Adapt configuration</text><text x="446" y="123" class="muted">map collection to Alloy's</text><text x="446" y="144" class="muted">component-based model</text>
+  <rect class="node" x="682" y="74" width="198" height="92" rx="4"/><text x="781" y="108">Grafana Alloy</text><text x="781" y="132" class="muted">selected sources</text><text x="781" y="151" class="muted">forward to Loki</text></g>
+  <path class="line" marker-end="url(#a)" d="M208 120h86M592 120h84"/>
+  <rect class="node" x="300" y="202" width="292" height="38" rx="4"/><text x="446" y="226" text-anchor="middle" class="muted">Verify expected log streams arrive in Loki</text><path class="dash" d="M781 178v43h-181"/>
+</svg>

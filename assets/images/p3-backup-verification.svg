@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 300" role="img" aria-labelledby="title desc">
+  <title id="title">Backup verification workflow</title><desc id="desc">Check a backup operation status or expected RDS record or S3 object as appropriate to the mechanism. If found, record the verification result; if missing or incomplete, investigate and escalate. Verification does not prove that restore works.</desc>
+  <style>text{font:14px system-ui,sans-serif;fill:#f1f4f1}.muted{fill:#aab5b3;font-size:11px}.node{fill:#171c20;stroke:#46514f;stroke-width:1.5}.accent{stroke:#72d6d4}.line{fill:none;stroke:#72d6d4;stroke-width:2}.dash{fill:none;stroke:#aab5b3;stroke-width:1.5;stroke-dasharray:5 5}.tag{fill:#72d6d4;font:10px ui-monospace,monospace;letter-spacing:1px}</style>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#72d6d4"/></marker><marker id="b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#aab5b3"/></marker></defs><text x="20" y="26" class="tag">CONCEPTUAL VERIFICATION CHECK · NOT A RESTORE TEST</text>
+  <g text-anchor="middle"><rect class="node" x="20" y="74" width="190" height="82" rx="4"/><text x="115" y="105">Check expected backup</text><text x="115" y="129" class="muted">operation / record / object</text>
+  <path class="node accent" d="M310 68h150l42 47-42 47H310l-42-47Z"/><text x="385" y="110">Expected item</text><text x="385" y="131" class="muted">found and identifiable?</text>
+  <rect class="node" x="590" y="52" width="164" height="66" rx="4"/><text x="672" y="80">Record result</text><text x="672" y="101" class="muted">status + review notes</text>
+  <rect class="node" x="590" y="158" width="230" height="66" rx="4"/><text x="705" y="186">Investigate / escalate</text><text x="705" y="207" class="muted">missing or incomplete</text>
+  <rect class="node accent" x="304" y="230" width="400" height="48" rx="4"/><text x="504" y="260" text-anchor="middle">Restore usability requires a separate restore exercise</text></g>
+  <path class="line" marker-end="url(#a)" d="M210 115h50M502 105l80-28"/><path class="dash" marker-end="url(#b)" d="M502 126l80 60"/>
+  <text x="524" y="91" class="muted">Yes</text><text x="526" y="166" class="muted">No</text>
+</svg>

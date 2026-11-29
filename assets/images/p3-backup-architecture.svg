@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 300" role="img" aria-labelledby="title desc">
+  <title id="title">Conceptual RDS backup and S3 storage architecture</title><desc id="desc">Amazon RDS is involved in a backup operation, which produces a mechanism-dependent backup record or artifact associated with Amazon S3 storage. The exact RDS method and artifact transfer are not specified.</desc>
+  <style>text{font:14px system-ui,sans-serif;fill:#f1f4f1}.muted{fill:#aab5b3;font-size:11px}.node{fill:#171c20;stroke:#46514f;stroke-width:1.5}.accent{stroke:#72d6d4}.line{fill:none;stroke:#72d6d4;stroke-width:2}.dash{fill:none;stroke:#aab5b3;stroke-width:1.5;stroke-dasharray:5 5}.tag{fill:#72d6d4;font:10px ui-monospace,monospace;letter-spacing:1px}</style>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#72d6d4"/></marker><marker id="b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#aab5b3"/></marker></defs>
+  <text x="20" y="27" class="tag">CONCEPTUAL BACKUP RELATIONSHIP · MECHANISM NOT SPECIFIED</text>
+  <g text-anchor="middle"><rect class="node accent" x="20" y="88" width="170" height="92" rx="4"/><text x="105" y="124">Amazon RDS</text><text x="105" y="148" class="muted">managed database</text>
+  <rect class="node" x="252" y="88" width="174" height="92" rx="4"/><text x="339" y="124">Backup operation</text><text x="339" y="148" class="muted">method to be confirmed</text>
+  <rect class="node" x="488" y="88" width="184" height="92" rx="4"/><text x="580" y="119">Backup record</text><text x="580" y="140">or artifact</text><text x="580" y="160" class="muted">type depends on mechanism</text>
+  <rect class="node accent" x="734" y="88" width="184" height="92" rx="4"/><text x="826" y="124">Amazon S3</text><text x="826" y="148" class="muted">backup storage context</text></g>
+  <path class="line" marker-end="url(#a)" d="M190 134h54"/><path class="dash" marker-end="url(#b)" d="M426 134h54M672 134h54"/>
+  <text x="488" y="220" class="muted">Dashed links mark mechanism-dependent artifact and transfer details.</text>
+  <text x="20" y="270" class="muted">RDS snapshots and database exports to S3 are different mechanisms; this illustration does not select one.</text>
+</svg>

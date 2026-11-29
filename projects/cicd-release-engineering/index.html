@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#101316" />
+    <meta name="description" content="An engineering case study on establishing Jenkins CI/CD, multi-architecture Docker builds, and Blue-Green production release workflows." />
+    <link rel="canonical" href="https://dennamandela.vercel.app/projects/cicd-release-engineering/" />
+    <meta property="og:title" content="CI/CD &amp; Release Engineering — Engineering Case Study" />
+    <meta property="og:description" content="Establishing repeatable build, deployment, validation, and Blue-Green release workflows." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://dennamandela.vercel.app/projects/cicd-release-engineering/" />
+    <meta property="og:site_name" content="Denna Mandela" />
+    <meta name="twitter:card" content="summary" />
+    <title>CI/CD &amp; Release Engineering — Engineering Case Study | Denna Mandela</title>
+    <script>
+      (() => { let theme; try { theme = localStorage.getItem("portfolio-theme"); } catch {} if (theme !== "light" && theme !== "dark") theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; document.documentElement.dataset.theme = theme; })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg" />
+    <link rel="stylesheet" href="../../css/app.css" />
+    <link rel="stylesheet" href="../../css/case-study.css" />
+    <script src="../../js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Denna Mandela, portfolio home"><span class="brand-mark" aria-hidden="true"><svg class="brand-logo" viewBox="0 0 64 64" focusable="false"><rect x="2" y="2" width="60" height="60" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M27 17H20V47H27C35 47 39 41 39 32S35 17 27 17Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M39 47V17L46 29L53 17V47" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg></span><span class="brand-caption">DENNA MANDELA<span> / DEVOPS ENGINEER</span></span></a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-label">Menu</span><span class="nav-toggle-icon" aria-hidden="true"><i></i><i></i></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation"><a href="/#experience">Experience</a><a href="/#work">Selected work</a><a href="/#labs">Labs &amp; direction</a><a href="/#contact">Contact</a></nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode"><svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/></svg></button>
+      <div class="scroll-progress" aria-hidden="true"><span></span></div>
+    </header>
+
+    <main id="main-content" class="case-study section-wrap">
+      <nav class="case-study-breadcrumb" aria-label="Breadcrumb"><a href="/">Portfolio</a><span aria-hidden="true">/</span><a href="/#work">Selected work</a><span aria-hidden="true">/</span><span aria-current="page">CI/CD & Release Engineering</span></nav>
+
+      <header class="case-study-hero">
+        <p class="eyebrow"><span class="eyebrow-mark"></span> ENGINEERING CASE STUDY <span class="eyebrow-separator">/</span> PREVIOUS PROFESSIONAL EXPERIENCE</p>
+        <h1>CI/CD &amp; <em>Release Engineering</em></h1>
+        <p class="case-study-lede">As the team’s first DevOps Engineer, I established the CI/CD and release-engineering foundation: repeatable image builds, controlled production deployment, validation, and Blue-Green traffic transitions.</p>
+        <div class="case-study-meta" aria-label="Project details"><span>JENKINS</span><span>DOCKER / BUILDX</span><span>DOCKER COMPOSE</span><span>BLUE-GREEN RELEASES</span><span>VAULT / TRIVY</span></div>
+      </header>
+
+      <details class="case-study-toc"><summary>On this page <span>12 sections</span></summary><nav class="case-study-nav" aria-label="Case study sections"><a href="#overview">Overview</a><a href="#contribution">My contribution</a><a href="#architecture">Architecture</a><a href="#pipeline">Implementation</a><a href="#builds">Multi-architecture</a><a href="#release">Blue-Green release</a><a href="#security">Security</a><a href="#validation">Operational workflow</a><a href="#challenges">Engineering challenges</a><a href="#outcomes">Outcomes</a><a href="#technology">Technology stack</a><a href="#disclosure">Disclosure</a></nav></details>
+
+      <section class="case-study-section" id="overview" aria-labelledby="overview-title"><h2 id="overview-title">01 / Overview</h2><div class="case-study-content">
+        <p>I designed and implemented Jenkins-based workflows to build and publish Docker images, deploy application releases, validate deployments, and manage production traffic transitions. This work established a release path from source checkout through production-facing smoke testing.</p>
+        <p>The scope covered supported applications. Implementation details can differ by application or pipeline revision, so the stages below describe the documented workflow and its intended release pattern, not a claim that every pipeline revision behaved identically.</p>
+        <dl class="case-study-grid"><div><dt>ROLE</dt><dd>First DevOps Engineer in the team; designed and implemented the release workflow.</dd></div><div><dt>RUNTIME</dt><dd>Docker and Docker Compose, with host-level Nginx upstream routing.</dd></div><div><dt>BUILD</dt><dd>Docker Buildx workflows for AMD64 and ARM64 targets.</dd></div><div><dt>SUPPORTING TOOLS</dt><dd>Jenkins, container registry, HashiCorp Vault, Trivy, Linux, and SSH.</dd></div></dl>
+      </div></section>
+
+      <section class="case-study-section" id="contribution" aria-labelledby="contribution-title"><h2 id="contribution-title">02 / My contribution</h2><div class="case-study-content">
+        <p>I established the CI/CD and release-engineering foundation for supported production applications. My work covered Jenkins pipeline design, image build and publishing workflows, deployment validation, and Blue-Green traffic transitions.</p>
+        <ul class="case-study-list"><li>Integrated Vault credential retrieval and Trivy image scanning into the toolchain.</li><li>Worked with Docker Buildx for AMD64 and ARM64 targets.</li><li>Implemented Docker Compose deployment patterns and Nginx upstream switching for supported applications.</li></ul>
+      </div></section>
+
+      <section class="case-study-section" id="architecture" aria-labelledby="architecture-title"><h2 id="architecture-title">03 / Release architecture</h2><div class="case-study-content">
+        <p>The release path joined CI orchestration and image publishing with deployment to an inactive application slot. Validation preceded Nginx traffic switching; a post-switch smoke test checked the production-facing application.</p>
+        <figure class="technical-figure technical-figure--scroll" tabindex="0" aria-labelledby="release-architecture-caption"><img class="technical-diagram technical-diagram--wide" src="../../assets/images/p1-cicd-pipeline.svg" alt="Conceptual pipeline: source repository, Jenkins, Docker build, Trivy scan, container registry, manual approval, deployment, and validation." width="1040" height="230" loading="lazy"/><figcaption id="release-architecture-caption">Conceptual CI/CD architecture based on the documented workflow. It is an explanatory illustration, not production evidence; exact stage order and failure handling depend on the Jenkinsfile.</figcaption></figure>
+      </div></section>
+
+      <section class="case-study-section" id="pipeline" aria-labelledby="pipeline-title"><h2 id="pipeline-title">04 / Implementation: CI/CD workflow</h2><div class="case-study-content">
+        <p>Jenkins orchestrated the documented workflow. The production path included a manual approval point before deployment to the inactive slot.</p>
+        <figure class="technical-figure technical-figure--scroll" tabindex="0" aria-labelledby="pipeline-caption"><img class="technical-diagram technical-diagram--wide" src="../../assets/images/p1-release-workflow.svg" alt="Release workflow: build, scan, manual approval, deploy, health check, Nginx traffic switching, and smoke test." width="960" height="190" loading="lazy"/><figcaption id="pipeline-caption">Conceptual sequence of the documented release activities. The illustration summarizes stages; it does not represent a Jenkins screenshot or prove specific automation behavior.</figcaption></figure>
+        <p class="case-study-note">No Jenkinsfile excerpt or pipeline screenshot is included because sanitized implementation evidence was not supplied with the source material.</p>
+      </div></section>
+
+      <section class="case-study-section" id="builds" aria-labelledby="builds-title"><h2 id="builds-title">05 / Multi-architecture builds</h2><div class="case-study-content">
+        <p>I worked with Docker Buildx to support AMD64 and ARM64 image targets. A multi-platform build needs compatible base images and dependencies, and the resulting manifest should be checked for its intended platforms. The CI runner’s architecture and the target image architectures are separate concerns.</p>
+        <h3>Illustrative command</h3><p>The source document provides this generic example. It is not a production command and uses a fictitious image name and release tag.</p>
+        <figure class="technical-figure technical-figure--scroll" tabindex="0" aria-labelledby="multiarch-caption"><img class="technical-diagram technical-diagram--wide" src="../../assets/images/p1-multi-architecture.svg" alt="Jenkins build environment uses Docker Buildx to build Linux AMD64 and ARM64 image variants and publish them to a container registry." width="800" height="250" loading="lazy"/><figcaption id="multiarch-caption">Conceptual multi-platform build relationship. The CI runner architecture and target image platforms are separate; builder and emulation details vary by environment.</figcaption></figure>
+        <pre class="case-study-code"><code>docker buildx build \
+  --platform linux/amd64,linux/arm64 \
+  --tag example-org/sample-app:release-001 \
+  --push \
+  .</code></pre>
+        <p class="case-study-note">The specific Buildx builder, emulation setup, tagging convention, and architecture-related incident or resolution were not supplied; this page does not infer them.</p>
+      </div></section>
+
+      <section class="case-study-section" id="release" aria-labelledby="release-title"><h2 id="release-title">06 / Blue-Green release</h2><div class="case-study-content">
+        <p>For supported production applications, I implemented Blue-Green deployment using Docker Compose and host-level Nginx routing. Nginx directs production requests to the active slot while a new version is deployed and validated in the alternate slot.</p>
+        <figure class="technical-figure technical-figure--scroll" tabindex="0" aria-labelledby="blue-green-caption"><img class="technical-diagram technical-diagram--wide" src="../../assets/images/p1-blue-green.svg" alt="Conceptual Blue-Green routing: production requests reach Nginx, which routes active traffic to Blue while Green is the candidate. After validation, traffic can switch; rollback is conditional." width="760" height="380" loading="lazy"/><figcaption id="blue-green-caption">Conceptual Blue-Green model. Either slot can be active after a release. The dashed rollback path is conditional on the previous slot remaining healthy and application state permitting recovery; the diagram is not production evidence.</figcaption></figure>
+        <h3>Release sequence</h3><ol class="case-study-list"><li>Identify the active slot and publish the new image.</li><li>Deploy the image to the inactive slot and check container state and application health.</li><li>Resolve validation failures before proceeding with a traffic change.</li><li>Update Nginx routing, apply the relevant reload procedure, and run post-switch smoke tests.</li><li>Where the workflow supports it, keep the previous slot available during the recovery window.</li></ol>
+        <p class="case-study-note">A routing reversal is conditional on the previous slot remaining healthy and compatible with application state. Database migrations, irreversible data changes, queues, and external side effects need separate recovery planning.</p>
+      </div></section>
+
+      <section class="case-study-section" id="security" aria-labelledby="security-title"><h2 id="security-title">07 / Credentials &amp; image scanning</h2><div class="case-study-content">
+        <h3>Credential retrieval</h3><p>Jenkins was integrated with HashiCorp Vault to retrieve CI/CD credentials, including SSH credentials for remote deployment and registry credentials for image publishing. The intent was to avoid embedding sensitive values in source code or pipeline definitions.</p>
+        <h3>Container scanning</h3><p>Trivy was integrated into the image workflow to identify known vulnerabilities. The source material does not specify the severity policy or pipeline exit behavior, so this page makes no claim that findings block a release or that images were vulnerability-free.</p>
+        <p class="case-study-note">Vault paths, tokens, credential identifiers, internal URLs, registry names, and scan output are not published.</p>
+      </div></section>
+
+      <section class="case-study-section" id="validation" aria-labelledby="validation-title"><h2 id="validation-title">08 / Operational workflow: validation &amp; recovery</h2><div class="case-study-content">
+        <p>The documented release workflow incorporated health validation before traffic switching and smoke tests after the switch. These checks serve different points in the release: the first checks the candidate slot; the second checks the production-facing path.</p>
+        <dl class="case-study-grid"><div><dt>BEFORE SWITCH</dt><dd>Validate the newly deployed application before directing production requests to it.</dd></div><div><dt>AFTER SWITCH</dt><dd>Run smoke tests against the production-facing application.</dd></div><div><dt>IF VALIDATION FAILS</dt><dd>Hold the traffic change and investigate the failure.</dd></div><div><dt>IF FAILURE FOLLOWS SWITCH</dt><dd>Consider routing back only when the previous slot is healthy and application state permits it.</dd></div></dl>
+        <p class="case-study-note">The source does not include exact health endpoints, commands, reload steps, or proof that every check was automated. Those details are intentionally omitted.</p>
+      </div></section>
+
+      <section class="case-study-section" id="challenges" aria-labelledby="challenges-title"><h2 id="challenges-title">09 / Engineering challenges</h2><div class="case-study-content">
+        <ol class="decision-list"><li><strong>Separate image build from release</strong><span>A successful image build alone does not establish deployment readiness; validation and traffic transition remain part of the release lifecycle.</span></li><li><strong>Build for target platforms</strong><span>Buildx workflows need attention to base image support, native dependencies, runner architecture, and target platforms.</span></li><li><strong>Retrieve credentials centrally</strong><span>Vault integration supports credential retrieval without placing values directly in source or ordinary pipeline configuration.</span></li><li><strong>Plan application and worker changes</strong><span>Background workers may need to remain compatible with the application release; lifecycle details vary by application.</span></li><li><strong>Keep recovery conditional</strong><span>Blue-Green routing can support a return to the previous slot when it remains healthy and application state is compatible.</span></li></ol>
+        <p class="case-study-note">These are engineering considerations from the source material, not incident reports. No specific root cause, resolution, or measured impact was provided.</p>
+      </div></section>
+
+      <section class="case-study-section" id="outcomes" aria-labelledby="outcomes-title"><h2 id="outcomes-title">10 / Outcomes</h2><div class="case-study-content">
+        <p>The work established a CI/CD and release-engineering foundation for supported production applications.</p>
+        <ul class="case-study-list"><li>Jenkins-based application build and deployment workflows.</li><li>Docker image build and registry publishing in the release process.</li><li>Manual approval before production releases.</li><li>Blue-Green deployment for multiple supported applications, with Nginx upstream routing.</li><li>Deployment health checks and post-switch smoke tests in the workflow.</li><li>Vault credential retrieval and Trivy image scanning integrated into the toolchain.</li></ul>
+        <p class="case-study-note">No deployment-time, availability, failure-rate, or security metrics were provided. No quantitative improvement is claimed.</p>
+      </div></section>
+
+      <section class="case-study-section" id="technology" aria-labelledby="technology-title"><h2 id="technology-title">11 / Technology stack</h2><div class="case-study-content">
+        <dl class="case-study-grid"><div><dt>CI/CD</dt><dd>Jenkins</dd></div><div><dt>CONTAINERS</dt><dd>Docker, Docker Compose, and Docker Buildx</dd></div><div><dt>SECURITY</dt><dd>Trivy and HashiCorp Vault</dd></div><div><dt>DEPLOYMENT</dt><dd>Nginx, Linux, and SSH</dd></div><div><dt>ARTIFACTS</dt><dd>Container registry</dd></div></dl>
+      </div></section>
+
+      <section class="case-study-section" id="disclosure" aria-labelledby="disclosure-title"><h2 id="disclosure-title">12 / Confidentiality &amp; evidence</h2><div class="case-study-content">
+        <p>This case study describes previous professional experience. Organization and application identities are omitted, and the diagrams use generic conceptual labels. Internal domains, IP addresses, repositories, credentials, infrastructure topology, production screenshots, and proprietary configuration are not included.</p>
+        <p>The source document recommends sanitized Jenkins, Buildx, Compose, Nginx, Vault, health-check, and Trivy evidence. Those artifacts were not supplied, so no screenshots or configuration excerpts are presented as evidence here.</p>
+        <a class="case-study-back" href="/#work"><span aria-hidden="true">←</span> Back to portfolio work</a>
+      </div></section>
+      <nav class="case-study-pagination" aria-label="Previous and next case studies"><a class="case-study-page-link" href="/projects/devops-toolkit/"><span class="case-study-page-direction">PREVIOUS</span><span class="case-study-page-title">DevOps Toolkit</span></a><a class="case-study-page-link" href="/projects/monitoring-observability/"><span class="case-study-page-direction">NEXT CASE STUDY</span><span class="case-study-page-title">Monitoring & Observability</span></a></nav>
+    </main>
+    <footer class="section-wrap case-study-footer"><div class="footer-bottom"><span>DENNA MANDELA</span><span>CI/CD &amp; RELEASE ENGINEERING / CASE STUDY</span><a href="/">Portfolio home <span aria-hidden="true">↗</span></a></div></footer>
+  </body>
+</html>

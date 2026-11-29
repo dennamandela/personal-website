@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 310" role="img" aria-labelledby="title desc">
+  <title id="title">DevOps Toolkit architecture</title><desc id="desc">An operator uses the read-only DevOps Toolkit, whose shared core provides configuration, HTTP transport, error handling, and redaction. The GitLab client is implemented and connects to the GitLab REST API. Jenkins, Harbor, and OpenShift are planned integrations. Automated tests verify core behavior.</desc>
+  <style>text{font:14px system-ui,sans-serif;fill:#f1f4f3}.muted{fill:#aab4b5;font-size:11px}.node{fill:#171c20;stroke:#333c40;stroke-width:1.5}.accent{stroke:#72d6d4}.planned{stroke:#aab4b5;stroke-dasharray:6 5}.line{fill:none;stroke:#72d6d4;stroke-width:2}.dash{fill:none;stroke:#aab4b5;stroke-width:1.5;stroke-dasharray:5 5}.tag{fill:#72d6d4;font:10px ui-monospace,monospace;letter-spacing:1px}</style>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#72d6d4"/></marker><marker id="b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#aab4b5"/></marker></defs>
+  <text x="20" y="27" class="tag">READ-ONLY INVESTIGATION · GITLAB IMPLEMENTED</text>
+  <g text-anchor="middle"><rect class="node accent" x="20" y="96" width="166" height="86" rx="4"/><text x="103" y="130">DevOps engineer</text><text x="103" y="154" class="muted">investigates DEV</text>
+  <rect class="node accent" x="250" y="70" width="360" height="138" rx="5"/><text x="430" y="98">DevOps Toolkit</text>
+  <rect class="node" x="272" y="116" width="150" height="70" rx="4"/><text x="347" y="142">Shared core</text><text x="347" y="163" class="muted">config · HTTP · errors</text>
+  <rect class="node" x="438" y="116" width="150" height="70" rx="4"/><text x="513" y="142">Security</text><text x="513" y="163" class="muted">trace redaction</text>
+  <rect class="node accent" x="694" y="74" width="162" height="82" rx="4"/><text x="775" y="108">GitLab client</text><text x="775" y="133" class="muted">implemented</text>
+  <rect class="node accent" x="894" y="74" width="166" height="82" rx="4"/><text x="977" y="108">GitLab REST API</text><text x="977" y="133" class="muted">read operations</text>
+  <rect class="node planned" x="694" y="184" width="366" height="56" rx="4"/><text x="877" y="208">Jenkins · Harbor · OpenShift</text><text x="877" y="228" class="muted">planned integrations</text>
+  <rect class="node" x="250" y="244" width="360" height="48" rx="4"/><text x="430" y="274">Mocked unit tests for shared core and GitLab client</text></g>
+  <path class="line" marker-end="url(#a)" d="M186 139h58M610 138h76M856 115h30M775 164v12"/><path class="dash" marker-end="url(#b)" d="M430 208v30"/>
+</svg>

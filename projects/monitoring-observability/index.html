@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#101316" />
+    <meta name="description" content="A monitoring and observability case study covering Prometheus, Grafana, Alertmanager, Blackbox Exporter, Grafana Alloy, and Loki across seven production virtual machines." />
+    <link rel="canonical" href="https://dennamandela.vercel.app/projects/monitoring-observability/" />
+    <meta property="og:title" content="Monitoring &amp; Observability — Engineering Case Study" />
+    <meta property="og:description" content="Production infrastructure metrics, alerting, endpoint checks, and centralized logs." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://dennamandela.vercel.app/projects/monitoring-observability/" />
+    <meta property="og:site_name" content="Denna Mandela" />
+    <meta name="twitter:card" content="summary" />
+    <title>Monitoring &amp; Observability — Engineering Case Study | Denna Mandela</title>
+    <script>
+      (() => { let theme; try { theme = localStorage.getItem("portfolio-theme"); } catch {} if (theme !== "light" && theme !== "dark") theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; document.documentElement.dataset.theme = theme; })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg" />
+    <link rel="stylesheet" href="../../css/app.css" />
+    <link rel="stylesheet" href="../../css/case-study.css" />
+    <script src="../../js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Denna Mandela, portfolio home"><span class="brand-mark" aria-hidden="true"><svg class="brand-logo" viewBox="0 0 64 64" focusable="false"><rect x="2" y="2" width="60" height="60" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M27 17H20V47H27C35 47 39 41 39 32S35 17 27 17Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M39 47V17L46 29L53 17V47" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg></span><span class="brand-caption">DENNA MANDELA<span> / DEVOPS ENGINEER</span></span></a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-label">Menu</span><span class="nav-toggle-icon" aria-hidden="true"><i></i><i></i></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation"><a href="/#experience">Experience</a><a href="/#work">Selected work</a><a href="/#labs">Labs &amp; direction</a><a href="/#contact">Contact</a></nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode"><svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/></svg></button>
+      <div class="scroll-progress" aria-hidden="true"><span></span></div>
+    </header>
+
+    <main id="main-content" class="case-study section-wrap">
+      <nav class="case-study-breadcrumb" aria-label="Breadcrumb"><a href="/">Portfolio</a><span aria-hidden="true">/</span><a href="/#work">Selected work</a><span aria-hidden="true">/</span><span aria-current="page">Monitoring & Observability</span></nav>
+
+      <header class="case-study-hero">
+        <p class="eyebrow"><span class="eyebrow-mark"></span> ENGINEERING CASE STUDY <span class="eyebrow-separator">/</span> PREVIOUS PROFESSIONAL EXPERIENCE</p>
+        <h1>Monitoring &amp; <em>Observability</em></h1>
+        <p class="case-study-lede">I established production monitoring and centralized logging to make infrastructure and application conditions easier to observe and investigate across seven production virtual machines.</p>
+        <div class="case-study-meta" aria-label="Project details"><span>PROMETHEUS</span><span>GRAFANA</span><span>ALERTMANAGER</span><span>BLACKBOX EXPORTER</span><span>ALLOY / LOKI</span></div>
+      </header>
+
+      <details class="case-study-toc"><summary>On this page <span>13 sections</span></summary><nav class="case-study-nav" aria-label="Case study sections"><a href="#overview">Overview</a><a href="#contribution">My contribution</a><a href="#architecture">Architecture</a><a href="#infrastructure">Infrastructure</a><a href="#alerting">Alerting</a><a href="#endpoints">Endpoint &amp; SSL</a><a href="#logging">Centralized logging</a><a href="#migration">Alloy migration</a><a href="#investigation">Operational workflow</a><a href="#challenges">Engineering challenges</a><a href="#outcomes">Outcomes</a><a href="#technology">Technology stack</a><a href="#disclosure">Disclosure</a></nav></details>
+
+      <section class="case-study-section" id="overview" aria-labelledby="overview-title"><h2 id="overview-title">01 / Overview</h2><div class="case-study-content">
+        <p>As part of establishing the DevOps foundation, I implemented monitoring and observability capabilities for production infrastructure and applications. Prometheus collected host metrics, Grafana presented operational dashboards, Alertmanager handled selected notifications, and Blackbox Exporter probed endpoints and SSL certificate expiry.</p>
+        <p>For logs, I configured Grafana Alloy to collect selected application and Nginx sources and forward them to Grafana Loki. I also migrated log collection configurations from Promtail to Alloy. Coverage and source details differed by application.</p>
+        <dl class="case-study-grid"><div><dt>ROLE</dt><dd>DevOps Engineer; established monitoring and centralized logging capabilities.</dd></div><div><dt>MONITORING SCOPE</dt><dd>Seven production Linux virtual machines.</dd></div><div><dt>METRICS</dt><dd>Node Exporter, Prometheus, Grafana, Alertmanager, and Blackbox Exporter.</dd></div><div><dt>LOGGING</dt><dd>Grafana Alloy collection and forwarding to Grafana Loki.</dd></div></dl>
+      </div></section>
+
+      <section class="case-study-section" id="contribution" aria-labelledby="contribution-title"><h2 id="contribution-title">02 / My contribution</h2><div class="case-study-content">
+        <p>I established monitoring and centralized logging capabilities as part of the DevOps foundation.</p>
+        <ul class="case-study-list"><li>Configured Prometheus metrics collection and Node Exporter coverage for production hosts.</li><li>Built Grafana dashboards and configured Alertmanager notifications for selected conditions.</li><li>Used Blackbox Exporter for endpoint and certificate-expiry signals.</li><li>Configured Grafana Alloy and Loki log collection and migrated selected collection configurations from Promtail.</li></ul>
+      </div></section>
+
+      <section class="case-study-section" id="architecture" aria-labelledby="architecture-title"><h2 id="architecture-title">03 / Monitoring architecture</h2><div class="case-study-content">
+        <p>Prometheus scraped Node Exporter metrics from the seven monitored hosts. Blackbox Exporter supplied endpoint and certificate-related probe signals. Prometheus fed Grafana dashboards and alert evaluation, with Alertmanager handling notification delivery.</p>
+        <figure class="technical-figure technical-figure--scroll" tabindex="0" aria-labelledby="monitoring-caption"><img class="technical-diagram technical-diagram--wide" src="../../assets/images/p2-prometheus-monitoring.svg" alt="Conceptual architecture showing seven Linux production virtual machines with Node Exporter, Prometheus scraping host metrics and Blackbox probes, Grafana dashboards, and Alertmanager email notifications." width="1000" height="390" loading="lazy"/><figcaption id="monitoring-caption">Conceptual metrics architecture reflecting the documented seven-VM scope. Host names, addresses, scrape configuration, and deployment topology are omitted; this is not production evidence.</figcaption></figure>
+      </div></section>
+
+      <section class="case-study-section" id="infrastructure" aria-labelledby="infrastructure-title"><h2 id="infrastructure-title">04 / Implementation: infrastructure visibility</h2><div class="case-study-content">
+        <p>The monitoring environment covered seven production virtual machines. Node Exporter provided host-level signals that Grafana dashboards organized for operational review.</p>
+        <dl class="case-study-grid"><div><dt>CPU</dt><dd>Observe processor utilization and sustained load.</dd></div><div><dt>MEMORY</dt><dd>Review memory consumption and pressure.</dd></div><div><dt>DISK</dt><dd>See filesystem capacity and storage use.</dd></div><div><dt>NETWORK</dt><dd>Inspect host network activity.</dd></div><div><dt>INODES</dt><dd>Watch filesystem inode utilization.</dd></div><div><dt>AVAILABILITY</dt><dd>Identify monitored hosts that become unreachable.</dd></div><div><dt>ENDPOINT / SSL</dt><dd>Review probe status and certificate expiry signals.</dd></div></dl>
+        <h3>Dashboards</h3><p>Grafana dashboards provided a centralized view of host and endpoint signals. Sanitized Grafana screenshots and dashboard exports were not supplied, so this page does not fabricate a dashboard image, synthetic metric chart, or production measurement.</p>
+      </div></section>
+
+      <section class="case-study-section" id="alerting" aria-labelledby="alerting-title"><h2 id="alerting-title">05 / Alerting &amp; notifications</h2><div class="case-study-content">
+        <p>Prometheus evaluated selected resource and availability conditions. Alertmanager handled notification workflows, with email used as a notification channel.</p>
+        <figure class="technical-figure technical-figure--scroll" tabindex="0" aria-labelledby="alerting-caption"><img class="technical-diagram technical-diagram--wide" src="../../assets/images/p2-alertmanager-flow.svg" alt="Conceptual alert path from Prometheus rules for CPU, memory, host availability, and inode usage above 80 percent to Alertmanager, email, and engineer investigation." width="920" height="280" loading="lazy"/><figcaption id="alerting-caption">Conceptual alert lifecycle. The inode condition is documented as greater than 80%; other thresholds, evaluation timing, grouping, and routing details are not specified here.</figcaption></figure>
+        <p class="case-study-note">Alerts identify configured conditions for investigation. They do not, by themselves, establish an application incident or prove that every notification was actionable.</p>
+      </div></section>
+
+      <section class="case-study-section" id="endpoints" aria-labelledby="endpoints-title"><h2 id="endpoints-title">06 / Endpoint &amp; SSL monitoring</h2><div class="case-study-content">
+        <p>Blackbox Exporter was used to probe endpoints and provide SSL certificate expiry signals. This added an application-facing availability view alongside host-level metrics.</p>
+        <p>The source material does not specify probe modules, protocols, endpoint names, certificate thresholds, or alert timing. Those details are omitted rather than inferred. No internal domains, target addresses, or certificate data appear on this page.</p>
+      </div></section>
+
+      <section class="case-study-section" id="logging" aria-labelledby="logging-title"><h2 id="logging-title">07 / Centralized logging</h2><div class="case-study-content">
+        <p>I configured Grafana Alloy to collect selected application and Nginx logs and forward them to Grafana Loki. Grafana was used to query and investigate the resulting streams. The collection rules varied by application and source.</p>
+        <figure class="technical-figure technical-figure--scroll" tabindex="0" aria-labelledby="logging-caption"><img class="technical-diagram technical-diagram--wide" src="../../assets/images/p2-centralized-logging.svg" alt="Conceptual logging architecture: selected application and Nginx logs flow through Grafana Alloy to a private internal Grafana Loki destination, then Grafana Explore supports investigation." width="920" height="300" loading="lazy"/><figcaption id="logging-caption">Conceptual log collection and query path. Generic environment and service labels are examples; actual paths, processing stages, transport, and private Loki endpoint are not disclosed.</figcaption></figure>
+        <p class="case-study-note">Application coverage and whether Nginx logs were included depended on each configuration. No log contents, private endpoints, IP addresses, or internal service names are published.</p>
+      </div></section>
+
+      <section class="case-study-section" id="migration" aria-labelledby="migration-title"><h2 id="migration-title">08 / Promtail to Alloy</h2><div class="case-study-content">
+        <p>I migrated log collection configurations from Promtail to Grafana Alloy. This involved adapting collection settings to Alloy's component-based configuration model and checking that selected log sources continued to reach Loki.</p>
+        <figure class="technical-figure technical-figure--scroll" tabindex="0" aria-labelledby="migration-caption"><img class="technical-diagram technical-diagram--wide" src="../../assets/images/p2-promtail-alloy-migration.svg" alt="Conceptual configuration migration from Promtail collection settings through adaptation to Grafana Alloy's component-based model, followed by checking that selected streams arrive in Loki." width="900" height="250" loading="lazy"/><figcaption id="migration-caption">Conceptual migration summary. It does not imply a particular cutover sequence, zero downtime, or lossless delivery; internal paths and endpoints are omitted.</figcaption></figure>
+        <p class="case-study-note">The source material does not include sanitized Alloy or Promtail configuration excerpts, so no configuration is presented as implementation evidence.</p>
+      </div></section>
+
+      <section class="case-study-section" id="investigation" aria-labelledby="investigation-title"><h2 id="investigation-title">09 / Operational workflow</h2><div class="case-study-content">
+        <p>Metrics, alerts, dashboards, and logs offered complementary signals during production investigation. A host or endpoint alert could prompt review of the surrounding metrics in Grafana, followed by a Loki query for relevant application or Nginx events.</p>
+        <dl class="case-study-grid"><div><dt>METRICS</dt><dd>When did resource use or availability change?</dd></div><div><dt>ALERTS</dt><dd>Which configured condition needs attention?</dd></div><div><dt>LOGS</dt><dd>What events or errors did the selected sources record?</dd></div><div><dt>DASHBOARDS</dt><dd>How did operational signals behave over a chosen time window?</dd></div></dl>
+        <p class="case-study-note">This describes a practical investigation approach. Automatic trace correlation, distributed tracing, and custom application metrics are not claimed.</p>
+      </div></section>
+
+      <section class="case-study-section" id="challenges" aria-labelledby="challenges-title"><h2 id="challenges-title">10 / Engineering challenges</h2><div class="case-study-content">
+        <ol class="decision-list"><li><strong>Keep host coverage consistent</strong><span>Exporter configuration, target labels, and dashboard conventions need to remain understandable across the monitored hosts.</span></li><li><strong>Use thresholds with context</strong><span>Resource alerts are prompts for investigation; workload behavior and service health provide important context.</span></li><li><strong>Adapt collection per source</strong><span>Application and Nginx log paths and formats differed, so collection configuration was application-specific.</span></li><li><strong>Verify telemetry delivery</strong><span>Exporter availability, Prometheus targets, Alloy collection, Loki ingestion, and query behavior are all operational dependencies.</span></li><li><strong>Choose useful labels</strong><span>Environment and service context can aid filtering without adding sensitive values or unnecessary high-cardinality fields.</span></li></ol>
+        <p class="case-study-note">These are engineering considerations from the source material, not incident reports. No specific root cause, resolution, or measured impact was supplied.</p>
+      </div></section>
+
+      <section class="case-study-section" id="outcomes" aria-labelledby="outcomes-title"><h2 id="outcomes-title">11 / Outcomes</h2><div class="case-study-content">
+        <p>The work established a centralized monitoring and logging foundation for production operations.</p>
+        <ul class="case-study-list"><li>Infrastructure metrics were collected across seven production virtual machines.</li><li>Grafana dashboards provided centralized host and endpoint visibility.</li><li>Alertmanager delivered email notifications for selected CPU, memory, host availability, and inode conditions.</li><li>Blackbox Exporter provided endpoint and SSL expiry signals.</li><li>Grafana Alloy and Loki centralized selected application and Nginx logs.</li><li>Log collection configurations were migrated from Promtail to Grafana Alloy.</li></ul>
+        <p class="case-study-note">No MTTR, incident-reduction, uptime, alert-accuracy, or troubleshooting-speed measurements were provided. No quantitative impact is claimed.</p>
+      </div></section>
+
+      <section class="case-study-section" id="technology" aria-labelledby="technology-title"><h2 id="technology-title">12 / Technology stack</h2><div class="case-study-content">
+        <dl class="case-study-grid"><div><dt>METRICS</dt><dd>Prometheus and Node Exporter</dd></div><div><dt>DASHBOARDS &amp; LOGS</dt><dd>Grafana and Grafana Loki</dd></div><div><dt>ALERTING</dt><dd>Alertmanager with email notifications</dd></div><div><dt>PROBES &amp; COLLECTION</dt><dd>Blackbox Exporter and Grafana Alloy</dd></div><div><dt>HOSTS</dt><dd>Linux production virtual machines</dd></div></dl>
+      </div></section>
+
+      <section class="case-study-section" id="disclosure" aria-labelledby="disclosure-title"><h2 id="disclosure-title">13 / Confidentiality &amp; evidence</h2><div class="case-study-content">
+        <p>This case study describes previous professional experience. Organization and service identities are omitted, and the diagrams are generic conceptual illustrations rather than screenshots or evidence from production.</p>
+        <p>Sanitized Grafana dashboards, Prometheus target views, alert rules, notification examples, Blackbox data, Alloy configuration, Loki queries, and migration excerpts were not supplied. No fabricated dashboards, metrics, logs, screenshots, target details, or private configuration are included.</p>
+        <a class="case-study-back" href="/#work"><span aria-hidden="true">←</span> Back to portfolio work</a>
+      </div></section>
+      <nav class="case-study-pagination" aria-label="Previous and next case studies"><a class="case-study-page-link" href="/projects/cicd-release-engineering/"><span class="case-study-page-direction">PREVIOUS</span><span class="case-study-page-title">CI/CD & Release Engineering</span></a><a class="case-study-page-link" href="/projects/backup-recovery-documentation/"><span class="case-study-page-direction">NEXT CASE STUDY</span><span class="case-study-page-title">Backup, Recovery & Documentation</span></a></nav>
+    </main>
+    <footer class="section-wrap case-study-footer"><div class="footer-bottom"><span>DENNA MANDELA</span><span>MONITORING &amp; OBSERVABILITY / CASE STUDY</span><a href="/">Portfolio home <span aria-hidden="true">↗</span></a></div></footer>
+  </body>
+</html>

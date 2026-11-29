@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 190" role="img" aria-labelledby="title desc">
+  <title id="title">Release workflow illustration</title><desc id="desc">Conceptual sequence: build, scan, approval, deploy, health check, traffic switching, and smoke test.</desc>
+  <style>text{font:14px system-ui,sans-serif;fill:#f1f4f1}.muted{fill:#aab5b3;font-size:11px}.node{fill:#171c20;stroke:#46514f;stroke-width:1.5}.accent{stroke:#72d6d4}.line{fill:none;stroke:#72d6d4;stroke-width:2}.tag{fill:#72d6d4;font:10px ui-monospace,monospace;letter-spacing:1px}</style>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#72d6d4"/></marker></defs><text x="16" y="25" class="tag">CONCEPTUAL RELEASE SEQUENCE</text>
+  <g text-anchor="middle"><rect class="node" x="12" y="64" width="112" height="66" rx="4"/><text x="68" y="93">Build</text><text x="68" y="113" class="muted">Docker image</text>
+  <rect class="node" x="148" y="64" width="112" height="66" rx="4"/><text x="204" y="93">Scan</text><text x="204" y="113" class="muted">Trivy</text>
+  <rect class="node accent" x="284" y="64" width="112" height="66" rx="4"/><text x="340" y="93">Approval</text><text x="340" y="113" class="muted">manual gate</text>
+  <rect class="node" x="420" y="64" width="112" height="66" rx="4"/><text x="476" y="93">Deploy</text><text x="476" y="113" class="muted">inactive slot</text>
+  <rect class="node" x="556" y="64" width="112" height="66" rx="4"/><text x="612" y="93">Health check</text><text x="612" y="113" class="muted">pre-switch</text>
+  <rect class="node accent" x="692" y="64" width="112" height="66" rx="4"/><text x="748" y="93">Switch</text><text x="748" y="113" class="muted">Nginx traffic</text>
+  <rect class="node" x="828" y="64" width="120" height="66" rx="4"/><text x="888" y="93">Smoke test</text><text x="888" y="113" class="muted">post-switch</text></g>
+  <g class="line" marker-end="url(#a)"><path d="M124 97h20M260 97h20M396 97h20M532 97h20M668 97h20M804 97h20"/></g>
+</svg>
