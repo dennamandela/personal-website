@@ -17,6 +17,7 @@
     <meta name="twitter:title" content="Denna Mandela — DevOps Engineer" />
     <meta name="twitter:description" content="DevOps Engineer building reliable platforms for modern and AI-driven workloads." />
     <meta name="twitter:image" content="https://dennamandela.vercel.app/assets/images/social-preview.svg" />
+    <meta name="twitter:image:alt" content="Denna Mandela — DevOps Engineer building reliable platforms for modern and AI-driven workloads" />
     <title>Denna Mandela — DevOps Engineer</title>
     <script>
       (() => {
@@ -75,14 +76,14 @@
         <aside class="work-surface" aria-labelledby="surface-title">
           <div class="surface-heading"><span id="surface-title">CURRENT WORKING CONTEXT</span><span>DEV / 01</span></div>
           <p class="surface-note">Day-to-day delivery scope</p>
-          <a class="surface-row surface-row-link" href="/projects/cicd-release-engineering/" aria-label="Open CI/CD and release engineering case study">
+          <div class="surface-row">
             <span class="surface-index">01</span><span class="surface-kind">DELIVERY</span><strong>Runner <i>·</i> Harbor</strong>
-          </a>
+          </div>
           <div class="surface-row">
             <span class="surface-index">02</span><span class="surface-kind">WORKLOADS</span><strong>OpenShift <i>·</i> Pods</strong>
           </div>
           <div class="surface-row">
-            <span class="surface-index">03</span><span class="surface-kind">NETWORKING</span><strong>Service <i>·</i> Route <i>·</i> Nginx</strong>
+            <span class="surface-index">03</span><span class="surface-kind">DEPLOYMENT</span><strong>OpenShift <i>·</i> YAML</strong>
           </div>
           <div class="surface-footer"><span>ACCESS</span><strong>DEVELOPER</strong><span class="surface-rule"></span><span>ENVIRONMENT</span><strong>DEV</strong></div>
         </aside>
@@ -103,8 +104,20 @@
                 <div class="role-marker"><span class="role-live-dot" aria-hidden="true"></span><span>CURRENT ROLE</span><span class="role-date">26 OCT 2026 — PRESENT</span></div>
                 <div class="role-content">
                   <div class="role-heading"><div><h3>DevOps Engineer</h3><p>Employer: PT Adi Data Informatika</p><p>Client assignment / work placement: PT Bank Negara Indonesia (Persero) Tbk</p></div><span class="role-env">DEV / OPENSHIFT</span></div>
-                  <p class="role-summary">I support application delivery and CI/CD workflows in DEV on OpenShift. My work includes deployments, pods, services, routes, runners, Harbor, and Nginx, alongside troubleshooting, technical coordination, and process improvement. My access level is Developer; I do not administer the cluster or underlying infrastructure.</p>
-              <details class="environment-details" id="ckl-details"><summary>Supported application stack and DevOps toolchain</summary>
+                  <p class="role-summary">I support application delivery on OpenShift in DEV with Developer-level, namespace-scoped access. My work includes YAML deployments, workload and image management, GitLab Runner setup, release troubleshooting, and participation in a CI/CD migration. I do not administer the cluster or underlying infrastructure.</p>
+                  <details class="environment-details"><summary>DEV / deployment and CI/CD work</summary>
+                    <ul>
+                      <li>Apply YAML manifests and manage Deployments, ReplicaSets, and Pods in the assigned namespace.</li>
+                      <li>Install GitLab Runner with Helm using the Kubernetes Executor; configure its Service Account and namespace-scoped RBAC.</li>
+                      <li>Manage images in Harbor, configure ImagePullSecrets, and use OpenShift BuildConfig.</li>
+                      <li>Troubleshoot ImagePullBackOff and rollout issues within developer permissions.</li>
+                      <li>Participate in the Jenkins-to-GitLab CI/CD migration.</li>
+                    </ul>
+                  </details>
+                  <details class="environment-details"><summary>UAT / Nginx security remediation</summary>
+                    <p>Remediated an Nginx CORS security issue in UAT. This is separate from the DEV OpenShift deployment work.</p>
+                  </details>
+              <details class="environment-details" id="bni-environment-details"><summary>Supported application stack and DevOps toolchain</summary>
                     <p><strong>Application stack:</strong> React frontend; Java and Spring Boot backend. These are application technologies in the environment I support, not a claim of frontend or backend development work.</p>
                     <p><strong>DevOps toolchain:</strong> GitLab, Jenkins, GitLab CI, SonarQube, OpenShift, Nginx, Harbor, and Nexus. Hands-on involvement varies by tool.</p>
                   </details>
@@ -138,7 +151,20 @@
         <div class="work-main">
           <div class="section-intro work-intro">
             <div><p class="eyebrow">ENGINEERING IN PRACTICE</p><h2 id="work-title">Build the path.<br/><em>Make it repeatable.</em></h2></div>
-            <p class="section-deck">A workplace engineering initiative and selected examples from previous professional work. No internal system details are shown.</p>
+            <p class="section-deck">Selected previous-role case studies lead with delivery, observability, and recovery. A workplace engineering initiative follows with its implementation and privacy boundaries stated.</p>
+          </div>
+
+          <h3 class="previous-work-heading">PREVIOUS ROLE / SELECTED CASE STUDIES</h3>
+          <div class="work-threads">
+            <article class="work-thread work-thread--wide" id="work-release">
+              <span class="thread-number">01 / PREVIOUS ROLE</span><div><p class="eyebrow">DELIVERY</p><h3>Release workflows</h3><p>Jenkins pipelines produced multi-architecture Docker images; Docker Compose services used a blue-green release approach.</p><a class="work-detail-link" href="/projects/cicd-release-engineering/">Explore CI/CD case study <span aria-hidden="true">↗</span></a></div><span class="thread-tools">JENKINS <i>·</i> DOCKER <i>·</i> COMPOSE</span>
+            </article>
+            <article class="work-thread" id="work-observability">
+              <span class="thread-number">02 / PREVIOUS ROLE</span><div><p class="eyebrow">VISIBILITY</p><h3>Operational signals</h3><p>Metrics, centralized logs, dashboards, and alerts supported production investigation.</p><a class="work-detail-link" href="/projects/monitoring-observability/">Explore monitoring case study <span aria-hidden="true">↗</span></a></div><span class="thread-tools">PROMETHEUS <i>·</i> GRAFANA <i>·</i> LOKI</span>
+            </article>
+            <article class="work-thread" id="work-recovery">
+              <span class="thread-number">03 / PREVIOUS ROLE</span><div><p class="eyebrow">RECOVERY</p><h3>Backup &amp; documentation</h3><p>Backup work involving RDS and S3, alongside documented procedures, supported repeatable checks. No restore-test outcome is claimed.</p><a class="work-detail-link" href="/projects/backup-recovery-documentation/">Explore backup &amp; recovery case study <span aria-hidden="true">↗</span></a></div><span class="thread-tools">RDS <i>·</i> S3 <i>·</i> RUNBOOKS</span>
+            </article>
           </div>
 
           <article class="initiative">
@@ -161,19 +187,6 @@
               <a class="case-study-link" href="/projects/devops-toolkit">Explore Engineering Case Study <span aria-hidden="true">→</span></a>
             </div>
           </article>
-
-          <h3 class="previous-work-heading">PREVIOUS ROLE / SELECTED CONTRIBUTIONS</h3>
-          <div class="work-threads">
-            <article class="work-thread work-thread--wide" id="work-release">
-              <span class="thread-number">02 / PREVIOUS ROLE</span><div><p class="eyebrow">DELIVERY</p><h3>Release workflows</h3><p>Jenkins pipelines produced multi-architecture Docker images; Docker Compose services used a blue-green release approach.</p><a class="work-detail-link" href="/projects/cicd-release-engineering/">Explore CI/CD case study <span aria-hidden="true">↗</span></a></div><span class="thread-tools">JENKINS <i>·</i> DOCKER <i>·</i> COMPOSE</span>
-            </article>
-            <article class="work-thread" id="work-observability">
-              <span class="thread-number">03 / PREVIOUS ROLE</span><div><p class="eyebrow">VISIBILITY</p><h3>Operational signals</h3><p>Metrics, centralized logs, dashboards, and alerts supported production investigation.</p><a class="work-detail-link" href="/projects/monitoring-observability/">Explore monitoring case study <span aria-hidden="true">↗</span></a></div><span class="thread-tools">PROMETHEUS <i>·</i> GRAFANA <i>·</i> LOKI</span>
-            </article>
-            <article class="work-thread" id="work-recovery">
-              <span class="thread-number">04 / PREVIOUS ROLE</span><div><p class="eyebrow">RECOVERY</p><h3>Backup &amp; documentation</h3><p>Backup work involving RDS and S3, alongside documented procedures, supported repeatable checks. No restore-test outcome is claimed.</p><a class="work-detail-link" href="/projects/backup-recovery-documentation/">Explore backup &amp; recovery case study <span aria-hidden="true">↗</span></a></div><span class="thread-tools">RDS <i>·</i> S3 <i>·</i> RUNBOOKS</span>
-            </article>
-          </div>
         </div>
       </section>
 

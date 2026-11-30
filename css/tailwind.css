@@ -180,6 +180,7 @@ h1 em, h2 em { color: var(--terminal); font-style: normal; }
 .environment-details { max-width: 72ch; margin-top: 24px; border-top: 1px solid var(--rule); padding-top: 13px; }
 .environment-details summary { color: var(--paper-muted); }
 .environment-details p { margin: 12px 0 0; color: var(--paper-muted); font-size: var(--text-small); line-height: 1.75; }
+.environment-details ul { display: grid; gap: 8px; margin: 13px 0 0; padding-left: 20px; color: var(--paper-muted); font-size: var(--text-small); line-height: 1.75; }
 .environment-details strong { color: var(--paper); font-weight: 500; }
 .timeline-date { display: flex; align-items: flex-start; gap: 7px; padding-top: 6px; color: var(--paper-muted); font: var(--text-meta)/1.5 var(--mono); white-space: nowrap; }
 .timeline-date i { width: 5px; height: 5px; margin-top: 4px; border-radius: 50%; background: var(--terminal); }
