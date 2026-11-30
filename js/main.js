@@ -93,6 +93,30 @@ if ('IntersectionObserver' in window && navLinks.length) {
   observed.forEach(([section]) => observer.observe(section));
 }
 
+const caseStudyLinks = [...document.querySelectorAll('.case-study-nav a[href^="#"]')];
+if ('IntersectionObserver' in window && caseStudyLinks.length) {
+  const observed = caseStudyLinks
+    .map((link) => [document.querySelector(link.hash), link])
+    .filter(([section]) => section);
+
+  const observer = new IntersectionObserver(() => {
+    const readingLine = window.innerHeight * 0.25;
+    const currentSection = observed
+      .map(([section]) => section)
+      .filter((section) => section.getBoundingClientRect().top <= readingLine)
+      .sort((a, b) => b.getBoundingClientRect().top - a.getBoundingClientRect().top)[0]
+      ?? observed.map(([section]) => section)
+        .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)[0];
+
+    caseStudyLinks.forEach((link) => {
+      if (currentSection && link.hash === `#${currentSection.id}`) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }, { rootMargin: '-20% 0px -65% 0px', threshold: [0, 0.15, 0.35, 0.6] });
+
+  observed.forEach(([section]) => observer.observe(section));
+}
+
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 const revealTargets = [...document.querySelectorAll(
   '.experience-intro, .experience-timeline, .study-note, .work-intro, .initiative, .work-threads, .direction-intro, .career-path, .lab-area, .principles-main, .contact-main'
